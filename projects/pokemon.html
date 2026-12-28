@@ -52,8 +52,8 @@
         <li><strong>No backend.</strong> Everything runs in the browser, and the images load from the public PokéAPI sprite library.</li>
       </ul>
 
-      <h2>A limitation</h2>
-      <p>For Eevee the site says "the strongest option by stat total is Vaporeon (+200)". In fact, all eight of Eevee's evolutions gain exactly +200, so this is a tie, and Vaporeon wins only because it comes first in the list. A rule engine is transparent, but it is only as good as its rules. A better version would report the tie and let the stat spread or typing decide.</p>
+      <h2>A flaw found and fixed</h2>
+      <p>The first version said that for Eevee "the strongest option by stat total is Vaporeon (+200)". In fact all eight of Eevee's evolutions gain exactly +200, so Vaporeon won only by coming first in the list. The same tie affected Gloom, Slowpoke and Tyrogue. The site now says when options tie, lists the stat each option improves most (for example Jolteon, Speed +75, or Umbreon, Sp. Def +65), and no longer calls the order a ranking. A rule engine is transparent, but it is only as good as its rules, and the transparency is what made this flaw easy to find.</p>
 
       <h2>Time and cost</h2>
       <ul>
