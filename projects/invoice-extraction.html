@@ -19,7 +19,7 @@
 
   <main class="wrap">
     <div class="project-head narrow">
-      <p class="eyebrow">Assignment 1 · Document extraction</p>
+      <p class="eyebrow">Assignment 1 · Invoices</p>
       <h1>Invoice extraction: rules, two LLMs, and LLM plus accounting rules</h1>
       <p class="lede">I extracted every field from 50 invoices with four methods and scored all four with the same evaluator against ground truth: 2,380 fields in total.</p>
       <div class="tldr"><strong>In short:</strong> The LLMs read almost every printed value correctly. Their mistakes were in <em>interpretation</em>: gross instead of net amounts, blended VAT rates, and copying deliberately wrong totals. Adding deterministic accounting checks on top of the LLM's output fixed every error type, for $0.89 in API costs across the whole run.</div>
