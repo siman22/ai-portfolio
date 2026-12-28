@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent workflows: CX reporting and a supervised support assistant · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">Assignment 2 · Agents, skills and human review</p>
+      <h1>Agent workflows: a monthly CX report and a support assistant that learns from corrections</h1>
+      <p class="lede">Two repeatable business processes run by a coding agent. Each is driven by <code>AGENTS.md</code> standing instructions and skill files, with a human approval step built in.</p>
+    </div>
+
+    <article>
+      <section class="subcase">
+        <h2>1 · Monthly customer experience report</h2>
+        <p>A beauty market research firm needed a standard monthly analysis of product reviews that can be compared over time. I built the process on August 2023 Amazon "All Beauty" reviews. Then, as if a month had passed, I ran it unchanged on September.</p>
+        <ul>
+          <li><strong>Code does the counting:</strong> review counts, average rating, share of 1–2-star reviews and month-on-month changes, all covered by unit tests.</li>
+          <li><strong>The LLM does the reading:</strong> it finds themes in the review text and classifies the sentiment towards each as positive, negative, neutral or mixed. Each classification cites the review and passage it is based on. A validation script checks every classification before code calculates the theme statistics.</li>
+          <li><strong>A human approves the themes:</strong> each month the agent lists candidate new themes, checks whether existing themes already cover them, and asks for approval before adding any.</li>
+          <li><strong>The same template every month:</strong> two skills (quantitative and qualitative) and one HTML report template, usable from both Codex and Claude Code.</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>August 2023</th><th>September 2023</th></tr></thead>
+            <tbody>
+              <tr><td>Reviews</td><td class="n">338</td><td class="n">29 (partial month, flagged as a small sample)</td></tr>
+              <tr><td>Average rating</td><td class="n">4.16</td><td class="n">4.62</td></tr>
+              <tr><td>1–2-star reviews</td><td class="n">17.2%</td><td class="n">6.9%</td></tr>
+              <tr><td>Reviews with at least one theme</td><td class="n">88.2%</td><td class="n">89.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="files">
+          <li><a href="../assets/cx-reports/2023-08_customer_experience_report.html">August report ↗</a></li>
+          <li><a href="../assets/cx-reports/2023-09_customer_experience_report.html">September report ↗</a></li>
+        </ul>
+      </section>
+
+      <section class="subcase">
+        <h2>2 · Teach the assistant: a supervised support service</h2>
+        <p>The setting is a small advice service on men's fragrance, where I am the subject expert. Customers ask questions through a Google Form. The agent drafts answers <em>only</em> from a written knowledge base, I review every draft, and approved answers are emailed automatically through the Gmail connector.</p>
+        <ul>
+          <li><strong>A deliberately flawed starting point:</strong> the 10 questions and the knowledge base were generated in a separate conversation, with <strong>5 correct and 5 incorrect answers</strong>. The answering assistant never saw the answer key.</li>
+          <li><strong>Corrections become knowledge-base changes:</strong> I approved 5 drafts as written and asked for corrections to the other 5. The corrections included the projection and sillage definitions, which were swapped, and the advice to rub wrists after spraying, which was wrong. For each correction the agent proposed a change, showing the existing and the proposed text. It applied a change only after I accepted it, and logged it.</li>
+          <li><strong>The loop closes:</strong> questions asked again were answered correctly from the updated knowledge base without further correction.</li>
+        </ul>
+        <p><strong>Takeaway:</strong> the assistant is only as good as its source. A human-in-the-loop workflow with an auditable change log is what turns expert corrections into lasting improvements.</p>
+      </section>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="exam-studio.html">← Exam practice website</a>
+        <a href="forecast-case.html">Next: Forecasting case →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>

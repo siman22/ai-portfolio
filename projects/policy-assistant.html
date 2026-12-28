@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company policy assistant · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">Assignment 1 · Retrieval and RAG</p>
+      <h1>Company policy assistant: keyword search vs. full context vs. vector search</h1>
+      <p class="lede">A website and a Slack bot that answer employees' questions and cite the policy behind each answer. I compared three ways of finding that policy in a database of 98 policies.</p>
+      <div class="tldr"><strong>In short:</strong> An LLM with a vector index found the right policy for all 26 test questions, using about 8 times fewer tokens than sending the whole database with every question. Neither LLM approach gave an unsupported answer.</div>
+      <ul class="files">
+        <li><a href="https://siman22-company-policy-assistant.streamlit.app/">Open the live website ↗</a></li>
+        <li><a href="https://github.com/siman22/company-policy-assistant">Repository ↗</a></li>
+      </ul>
+    </div>
+
+    <article>
+      <h2>The test</h2>
+      <p>I wrote 26 employee questions:</p>
+      <ul>
+        <li>18 that a policy answers, mostly phrased in everyday words rather than policy wording;</li>
+        <li>4 "trap" questions that ask for a detail the policy does not state;</li>
+        <li>4 that the database does not cover at all.</li>
+      </ul>
+      <p>An answer counted as unsupported if it cited a policy that does not exist, added details that are not in the policy, or answered an out-of-scope question with a policy. I checked this with a rule and with an LLM judge.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Keyword rules</th><th>LLM, whole database</th><th>LLM + vector index</th></tr></thead>
+          <tbody>
+            <tr><td>Right policy found</td><td class="n">73%</td><td class="n">96%</td><td class="n"><strong>100%</strong></td></tr>
+            <tr><td>Unsupported answers</td><td class="n">4%</td><td class="n">0%</td><td class="n">0%</td></tr>
+            <tr><td>Tokens per question</td><td class="n">0</td><td class="n">~2,994</td><td class="n"><strong>~370</strong></td></tr>
+            <tr><td>Median response time</td><td class="n">0.7 ms</td><td class="n">1.62 s</td><td class="n">3.91 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why I chose vector search</h2>
+      <p>It understands everyday phrasing as well as the full-context LLM does. Its cost does not grow with the size of the database, because the index is built once and each question sends only the three closest policies. Showing the model a few related policies, with an instruction to say when a detail is not specified, also keeps answers tied to the source. It was slower in this test because of the extra embedding call and variable free-tier response times.</p>
+      <p>Keyword search is still useful as a free, instant fallback for looking up exact titles. However, it returns a confident but wrong policy when people use different words. The main remaining risk of vector search is a retrieval miss. That could be reduced by retrieving more policies, adding a similarity threshold, or combining it with keyword search.</p>
+
+      <h2>Files</h2>
+      <ul class="files"><li><a href="../assets/reports/policy-assistant.pdf">Comparison write-up (PDF)</a></li></ul>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="pcard-audit.html">← P-card audit</a>
+        <a href="report-fanciness.html">Next: Annual report fanciness →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>

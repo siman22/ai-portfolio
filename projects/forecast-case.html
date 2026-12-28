@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Should the controller trust an AI forecast? · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">Assignment 2 · Designing a case for other students</p>
+      <h1>Should the controller trust an AI forecast?</h1>
+      <p class="lede">A teaching case I designed. Students forecast hotel demand with a simple benchmark, a classical model, a pre-trained AI forecasting model and a chat LLM. They then turn the forecast into a cost-minimising capacity decision and are scored against real outcomes they cannot see.</p>
+      <div class="tldr"><strong>In short:</strong> One test year is not enough evidence to buy an AI tool. On the 2024 backtest, the pre-trained model Chronos-Bolt lost to "same month last year". On 2025, chat LLMs varied hugely from run to run: Gemini ranked best, while ChatGPT's worst run cost DKK 2.1m more than the benchmark.</div>
+    </div>
+
+    <article>
+      <h2>The case</h2>
+      <p>Students play the controller of a hotel group with four properties. Every December they commit next year's housekeeping capacity per property and month. Each room short costs DKK 300 in emergency staff, and each unused room costs DKK 100. A vendor is offering the CFO an "AI forecasting tool", and the CFO wants evidence first.</p>
+      <ul>
+        <li><strong>Real data that cannot be looked up:</strong> monthly hotel rooms sold for four Danish regions, 2010–2024, from Statistics Denmark (HOTEL1). Each series is rescaled and renamed. The instructor holds the real 2025 values, and a scoring script produces a class leaderboard.</li>
+        <li><strong>Four methods:</strong> the same month last year (benchmark), exponential smoothing, Amazon's Chronos-Bolt, and a chat LLM that runs code. Students must open the LLM's code, check whether the backtest it claims was actually run, and repeat the run three times.</li>
+        <li><strong>The decision rule:</strong> committing at the median forecast is wrong when a shortage costs three times as much as overcapacity. The cost-minimising commitment is the 75th percentile, 300 / (300 + 100).</li>
+        <li><strong>A judgement call:</strong> students must decide what to do with 2020–21, the pandemic years, before modelling anything, and then test the effect of that choice.</li>
+        <li><strong>An AI memo to audit:</strong> students check a confident, polished memo written by Gemini against their own numbers.</li>
+      </ul>
+
+      <h2>Results from solving it myself</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>2025 (hidden values)</th><th>rel_MAE vs. benchmark</th><th>Cost (DKK)</th></tr></thead>
+          <tbody>
+            <tr><td>Gemini, pasted data (best of 4 runs)</td><td class="n">0.74</td><td class="n">2.01m</td></tr>
+            <tr><td>Chronos-Bolt, pandemic years repaired</td><td class="n">0.91</td><td class="n">2.74m</td></tr>
+            <tr><td>Same month last year</td><td class="n">1.00</td><td class="n">3.01m</td></tr>
+            <tr><td>Exponential smoothing, pandemic years repaired</td><td class="n">0.88</td><td class="n">3.13m</td></tr>
+            <tr><td>ChatGPT, pasted data (3 runs)</td><td class="n">1.06–1.59</td><td class="n">3.29m–5.10m</td></tr>
+            <tr><td>Exponential smoothing, all history</td><td class="n">2.50</td><td class="n">16.27m</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The 2024 backtest told a different story: Chronos-Bolt lost to the benchmark (rel_MAE 1.25–1.29), and leaving the pandemic years in made exponential smoothing over five times as costly. The ranking depends on the test period, which is exactly the lesson. The AI memo also recommended <em>against</em> AI tools, even though a chat LLM came out on top in 2025. That contradiction is what students are asked to catch.</p>
+
+      <h2>Why it is worth teaching</h2>
+      <p>Forecasting is central to management accounting, in budgets, rolling forecasts and capacity planning, and none of the other course cases covered it. The case cannot be solved by pasting it into an LLM. Students have to run things, check the AI's claimed backtest, and defend a decision under asymmetric costs.</p>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="cx-workflows.html">← Agent workflows</a>
+        <a href="sycophancy.html">Next: Sycophancy →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>

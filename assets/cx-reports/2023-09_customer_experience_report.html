@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Experience Report – All Beauty – September 2023</title>
+<!-- Standard monthly template v1. Do not edit per month: scripts/render_report.py fills the double-brace placeholders. -->
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #ffffff; --surface-2: #f6f6f4; --border: #e3e3df;
+    --text: #191919; --text-2: #5f5f5f;
+    --pos: #257de0; --mixed: #f2a600; --neu: #8a8a8a; --neg: #ec4647;
+    --bar: #257de0; --good: #006c10; --bad: #c0302f;
+    --accent: #1b3a4b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface: #191919; --surface-2: #232323; --border: #363636;
+      --text: #efefef; --text-2: #a4a4a4;
+      --pos: #338ced; --mixed: #d28e05; --neu: #8a8a8a; --neg: #eb6263;
+      --bar: #338ced; --good: #3ccf55; --bad: #ff7a7a; --accent: #9cc7dd;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text);
+         font: 15px/1.5 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 28px 64px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 16px; margin-bottom: 24px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--text-2); font-weight: 600; }
+  h1 { font-size: 30px; margin: 4px 0 6px; line-height: 1.2; }
+  h2 { font-size: 20px; margin: 40px 0 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--text-2); font-size: 13px; }
+  .summary { background: var(--surface-2); border-left: 4px solid var(--accent); padding: 16px 20px; border-radius: 4px; }
+  .summary p.headline { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
+  .summary ul { margin: 0; padding-left: 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .kpi { border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; }
+  .kpi .label { font-size: 13px; color: var(--text-2); }
+  .kpi .value { font-size: 30px; font-weight: 650; line-height: 1.15; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .kpi .delta { font-size: 13px; color: var(--text-2); }
+  .up-good, .down-good { color: var(--good); font-weight: 600; }
+  .up-bad, .down-bad { color: var(--bad); font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dist-row { display: grid; grid-template-columns: 48px 1fr 110px; align-items: center; gap: 10px; margin: 6px 0; }
+  .dist-track { height: 14px; }
+  .dist-bar { height: 14px; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .dist-num { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+  .stack { display: flex; gap: 2px; height: 14px; width: 100%; min-width: 140px; }
+  .stack span { display: block; height: 100%; }
+  .stack span:first-child { border-radius: 4px 0 0 4px; }
+  .stack span:last-child { border-radius: 0 4px 4px 0; }
+  .s-positive { background: var(--pos); } .s-mixed { background: var(--mixed); }
+  .s-neutral { background: var(--neu); } .s-negative { background: var(--neg); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-2); margin: 4px 0 10px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+  .panel { border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; }
+  .panel ol { margin: 0; padding-left: 20px; }
+  .panel li { margin-bottom: 10px; }
+  blockquote { margin: 4px 0 0; padding: 2px 0 2px 10px; border-left: 3px solid var(--border); color: var(--text); font-style: italic; }
+  .ref { display: block; font-style: normal; font-size: 12px; color: var(--text-2); }
+  .en { display: block; font-style: normal; font-size: 12px; color: var(--text-2); }
+  .theme-card { border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; break-inside: avoid; }
+  .theme-card .facts { font-size: 13px; color: var(--text-2); margin-bottom: 8px; }
+  .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .quotes { grid-template-columns: 1fr; } }
+  .quotes h4 { margin: 0; font-size: 13px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); font-style: normal; }
+  .note { font-size: 13px; color: var(--text-2); }
+  details summary { cursor: pointer; color: var(--text-2); font-size: 13px; }
+  footer { margin-top: 48px; font-size: 12px; color: var(--text-2); border-top: 1px solid var(--border); padding-top: 12px; }
+  @media print { h2 { break-after: avoid; } main { padding: 0; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Monthly Customer Experience Report · All Beauty category</div>
+  <h1>September 2023</h1>
+  <div class="meta">Source: All_Beauty_reviews_2023-09.csv · 29 unique reviews · Theme list v3 (16 themes) · Compared with August 2023 · Generated 2026-11-27</div>
+</header>
+
+<section>
+  <h2 style="border-top:none;margin-top:0">1. Executive summary</h2>
+  <div class="summary"><p class="headline">September 2023 ratings are higher than August (average 4.62 vs 4.16, 1–2 star share down 10.3 pp to 6.9%), but the month holds only 29 reviews and one rodent repellent accounts for 34.5% of them.</p><ul><li>Volume fell from 338 to 29 reviews (-91.4%), and the reviews cover only the first part of the month; all month-to-month comparisons should be read as indicative, not as a trend.</li><li>Effectiveness &amp; results dominates: 15 reviews (51.7%, up 12.6 pp) with net sentiment 80.0, driven by the rodent repellent B0BTLTVR1X (60.0% of these mentions), e.g. &quot;kept all rodents away!&quot; (2023-09-R018); the one negative is a hair curler that &quot;Wouldn&#x27;t curl my hair&quot; (2023-09-R013).</li><li>Sensory themes were uniformly positive: Texture, feel &amp; comfort (4 reviews, net 100.0) praises soft linings, hair bundles and brushes and a hairspray that does not feel &quot;crunchy or sticky&quot; (2023-09-R024); Scent &amp; fragrance (3 reviews, net 100.0) includes a &quot;pleasant mint smell&quot; (2023-09-R021).</li><li>Dislikes are few but concentrated in condition and value: Packaging, delivery &amp; condition has net sentiment -33.3 (tights that arrived torn, 2023-09-R008; a two-week wait, 2023-09-R029) and Value for money is split, net 0.0 (down 34.5 from August), with a wish for more product for the price (2023-09-R002).</li><li>The only 1-star review alleges a counterfeit wig (&quot;It’s a scam&quot;, 2023-09-R029), the sole Authenticity &amp; freshness mention (net -100.0); Skin &amp; body reaction was not mentioned this month.</li><li>No new themes were proposed: the two unmatched aspects (rechargeable, social cause) each appeared in 1 review and stay on the watch list, so the theme list is unchanged.</li></ul></div>
+</section>
+
+<section>
+  <h2>2. Headline metrics</h2>
+  <div class="kpis"><div class="kpi"><div class="label">Reviews (unique)</div><div class="value">29</div><div class="delta"><span class="">▼ -309 (-91.4%) vs Aug 2023 (338)</span></div></div><div class="kpi"><div class="label">Average rating</div><div class="value">4.62 ★</div><div class="delta"><span class="up-good">▲ +0.46 vs Aug 2023 (4.16)</span></div></div><div class="kpi"><div class="label">1–2 star reviews</div><div class="value">6.9%</div><div class="delta"><span class="down-good">▼ -10.3 pp vs Aug 2023 (17.2%)</span></div></div><div class="kpi"><div class="label">4–5 star reviews</div><div class="value">89.7%</div><div class="delta"><span class="up-good">▲ +13.1 pp vs Aug 2023 (76.6%)</span></div></div></div>
+  <p class="note">Compared with August 2023. Green = favourable movement, red = unfavourable. Reviews in the file are dated 2023-09-01 to 2023-09-09. CAUTION – small sample: with this few reviews a single review moves the shares by several percentage points, so month-to-month changes are indicative only.</p>
+</section>
+
+<section>
+  <h2>3. Star-rating distribution</h2>
+  <div><div class="dist-row" title="5 stars: 24 reviews (82.8%)"><div>5 ★</div><div class="dist-track"><div class="dist-bar" style="width:100.0%"></div></div><div class="dist-num">24 · 82.8%</div></div>
+<div class="dist-row" title="4 stars: 2 reviews (6.9%)"><div>4 ★</div><div class="dist-track"><div class="dist-bar" style="width:8.3%"></div></div><div class="dist-num">2 · 6.9%</div></div>
+<div class="dist-row" title="3 stars: 1 reviews (3.4%)"><div>3 ★</div><div class="dist-track"><div class="dist-bar" style="width:4.1%"></div></div><div class="dist-num">1 · 3.4%</div></div>
+<div class="dist-row" title="2 stars: 1 reviews (3.4%)"><div>2 ★</div><div class="dist-track"><div class="dist-bar" style="width:4.1%"></div></div><div class="dist-num">1 · 3.4%</div></div>
+<div class="dist-row" title="1 stars: 1 reviews (3.4%)"><div>1 ★</div><div class="dist-track"><div class="dist-bar" style="width:4.1%"></div></div><div class="dist-num">1 · 3.4%</div></div></div>
+  <p class="note">2 reviews rated 1–2 stars, 26 rated 4–5 stars. Hover a bar for exact values.</p>
+</section>
+
+<section>
+  <h2>4. What customers talk about – theme overview</h2>
+  <p class="note">Aspect-based sentiment: an LLM tagged each review with every approved theme it mentions, the sentiment towards that theme and the passage that supports it. All counts below are calculated by code from those tags. Base = all unique reviews this month; a review can mention several themes, so shares add up to more than 100%.</p>
+  <div class="legend"><span><i class="s-positive"></i>Positive</span><span><i class="s-mixed"></i>Mixed</span><span><i class="s-neutral"></i>Neutral</span><span><i class="s-negative"></i>Negative</span></div>
+  <table><thead><tr><th>Theme</th><th class='num'>Reviews</th><th class='num'>% of reviews</th><th style='width:22%'>Sentiment mix</th><th class='num'>Pos</th><th class='num'>Neg</th><th class='num'>Neu / Mix</th><th class='num'>Net</th><th class='num'>Avg ★</th><th class='num'>Δ share vs Aug 2023</th></tr></thead><tbody><tr><td>Effectiveness &amp; results <span class="tag" title="9 of 15 mentions from parent ASIN B0BTLTVR1X">60.0% one product</span></td><td class='num'>15</td><td class='num'>51.7%</td><td><div class="stack" role="img" aria-label="positive 13, mixed 0, neutral 1, negative 1"><span class="s-positive" style="flex:13" title="positive: 13 of 15 (86.7%)"></span><span class="s-neutral" style="flex:1" title="neutral: 1 of 15 (6.7%)"></span><span class="s-negative" style="flex:1" title="negative: 1 of 15 (6.7%)"></span></div></td><td class='num'>13</td><td class='num'>1</td><td class='num'>1 / 0</td><td class='num'>+80</td><td class='num'>4.87</td><td class='num'>+12.6 pp</td></tr>
+<tr><td>Ease of use &amp; application</td><td class='num'>4</td><td class='num'>13.8%</td><td><div class="stack" role="img" aria-label="positive 3, mixed 0, neutral 0, negative 1"><span class="s-positive" style="flex:3" title="positive: 3 of 4 (75.0%)"></span><span class="s-negative" style="flex:1" title="negative: 1 of 4 (25.0%)"></span></div></td><td class='num'>3</td><td class='num'>1</td><td class='num'>0 / 0</td><td class='num'>+50</td><td class='num'>4.50</td><td class='num'>+3.4 pp</td></tr>
+<tr><td>Texture, feel &amp; comfort</td><td class='num'>4</td><td class='num'>13.8%</td><td><div class="stack" role="img" aria-label="positive 4, mixed 0, neutral 0, negative 0"><span class="s-positive" style="flex:4" title="positive: 4 of 4 (100.0%)"></span></div></td><td class='num'>4</td><td class='num'>0</td><td class='num'>0 / 0</td><td class='num'>+100</td><td class='num'>4.75</td><td class='num'>+2.3 pp</td></tr>
+<tr><td>Value for money</td><td class='num'>4</td><td class='num'>13.8%</td><td><div class="stack" role="img" aria-label="positive 2, mixed 0, neutral 0, negative 2"><span class="s-positive" style="flex:2" title="positive: 2 of 4 (50.0%)"></span><span class="s-negative" style="flex:2" title="negative: 2 of 4 (50.0%)"></span></div></td><td class='num'>2</td><td class='num'>2</td><td class='num'>0 / 0</td><td class='num'>+0</td><td class='num'>4.00</td><td class='num'>+5.2 pp</td></tr>
+<tr><td>Packaging, delivery &amp; condition</td><td class='num'>3</td><td class='num'>10.3%</td><td><div class="stack" role="img" aria-label="positive 1, mixed 0, neutral 0, negative 2"><span class="s-positive" style="flex:1" title="positive: 1 of 3 (33.3%)"></span><span class="s-negative" style="flex:2" title="negative: 2 of 3 (66.7%)"></span></div></td><td class='num'>1</td><td class='num'>2</td><td class='num'>0 / 0</td><td class='num'>-33</td><td class='num'>3.33</td><td class='num'>+2.3 pp</td></tr>
+<tr><td>Scent &amp; fragrance</td><td class='num'>3</td><td class='num'>10.3%</td><td><div class="stack" role="img" aria-label="positive 3, mixed 0, neutral 0, negative 0"><span class="s-positive" style="flex:3" title="positive: 3 of 3 (100.0%)"></span></div></td><td class='num'>3</td><td class='num'>0</td><td class='num'>0 / 0</td><td class='num'>+100</td><td class='num'>5.00</td><td class='num'>-8.3 pp</td></tr>
+<tr><td>Durability &amp; build quality</td><td class='num'>2</td><td class='num'>6.9%</td><td><div class="stack" role="img" aria-label="positive 1, mixed 0, neutral 0, negative 1"><span class="s-positive" style="flex:1" title="positive: 1 of 2 (50.0%)"></span><span class="s-negative" style="flex:1" title="negative: 1 of 2 (50.0%)"></span></div></td><td class='num'>1</td><td class='num'>1</td><td class='num'>0 / 0</td><td class='num'>+0</td><td class='num'>3.50</td><td class='num'>-4.0 pp</td></tr>
+<tr><td>Staying power &amp; longevity</td><td class='num'>2</td><td class='num'>6.9%</td><td><div class="stack" role="img" aria-label="positive 1, mixed 1, neutral 0, negative 0"><span class="s-positive" style="flex:1" title="positive: 1 of 2 (50.0%)"></span><span class="s-mixed" style="flex:1" title="mixed: 1 of 2 (50.0%)"></span></div></td><td class='num'>1</td><td class='num'>0</td><td class='num'>0 / 1</td><td class='num'>+50</td><td class='num'>5.00</td><td class='num'>+2.2 pp</td></tr>
+<tr><td>Size, fit &amp; quantity</td><td class='num'>2</td><td class='num'>6.9%</td><td><div class="stack" role="img" aria-label="positive 1, mixed 0, neutral 0, negative 1"><span class="s-positive" style="flex:1" title="positive: 1 of 2 (50.0%)"></span><span class="s-negative" style="flex:1" title="negative: 1 of 2 (50.0%)"></span></div></td><td class='num'>1</td><td class='num'>1</td><td class='num'>0 / 0</td><td class='num'>+0</td><td class='num'>3.50</td><td class='num'>-0.8 pp</td></tr>
+<tr><td>Accuracy vs. description</td><td class='num'>1</td><td class='num'>3.4%</td><td><div class="stack" role="img" aria-label="positive 1, mixed 0, neutral 0, negative 0"><span class="s-positive" style="flex:1" title="positive: 1 of 1 (100.0%)"></span></div></td><td class='num'>1</td><td class='num'>0</td><td class='num'>0 / 0</td><td class='num'>+100</td><td class='num'>5.00</td><td class='num'>-1.3 pp</td></tr>
+<tr><td>Appearance &amp; aesthetics</td><td class='num'>1</td><td class='num'>3.4%</td><td><div class="stack" role="img" aria-label="positive 1, mixed 0, neutral 0, negative 0"><span class="s-positive" style="flex:1" title="positive: 1 of 1 (100.0%)"></span></div></td><td class='num'>1</td><td class='num'>0</td><td class='num'>0 / 0</td><td class='num'>+100</td><td class='num'>5.00</td><td class='num'>-7.5 pp</td></tr>
+<tr><td>Authenticity &amp; freshness</td><td class='num'>1</td><td class='num'>3.4%</td><td><div class="stack" role="img" aria-label="positive 0, mixed 0, neutral 0, negative 1"><span class="s-negative" style="flex:1" title="negative: 1 of 1 (100.0%)"></span></div></td><td class='num'>0</td><td class='num'>1</td><td class='num'>0 / 0</td><td class='num'>-100</td><td class='num'>1.00</td><td class='num'>+0.7 pp</td></tr>
+<tr><td>Gift &amp; occasion suitability</td><td class='num'>1</td><td class='num'>3.4%</td><td><div class="stack" role="img" aria-label="positive 1, mixed 0, neutral 0, negative 0"><span class="s-positive" style="flex:1" title="positive: 1 of 1 (100.0%)"></span></div></td><td class='num'>1</td><td class='num'>0</td><td class='num'>0 / 0</td><td class='num'>+100</td><td class='num'>5.00</td><td class='num'>+0.4 pp</td></tr>
+<tr><td>Ingredients &amp; safety</td><td class='num'>1</td><td class='num'>3.4%</td><td><div class="stack" role="img" aria-label="positive 1, mixed 0, neutral 0, negative 0"><span class="s-positive" style="flex:1" title="positive: 1 of 1 (100.0%)"></span></div></td><td class='num'>1</td><td class='num'>0</td><td class='num'>0 / 0</td><td class='num'>+100</td><td class='num'>5.00</td><td class='num'>-0.4 pp</td></tr>
+<tr><td>Returns &amp; seller service</td><td class='num'>1</td><td class='num'>3.4%</td><td><div class="stack" role="img" aria-label="positive 0, mixed 0, neutral 1, negative 0"><span class="s-neutral" style="flex:1" title="neutral: 1 of 1 (100.0%)"></span></div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>1 / 0</td><td class='num'>+0</td><td class='num'>3.00</td><td class='num'>+0.4 pp</td></tr>
+<tr><td>Skin &amp; body reaction</td><td class='num'>0</td><td class='num'>0.0%</td><td><div class="note">no mentions</div></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0 / 0</td><td class='num'>–</td><td class='num'>–</td><td class='num'>-2.7 pp</td></tr></tbody></table>
+  <p class="note">Net = positive minus negative mentions per 100 reviews mentioning the theme. “% one product” flags themes where at least 30% of mentions come from a single product family, so the theme partly reflects that product rather than the category. “new theme” = added to the list this month, so no comparison exists.</p>
+</section>
+
+<section>
+  <h2>5. Biggest likes and dislikes</h2>
+  <div class="two-col">
+    <div class="panel"><h3>Most praised themes (positive mentions)</h3><ol><li><b>Effectiveness &amp; results</b> – 13 positive mentions (44.8% of all reviews)<blockquote>“My hair looks and feels much more hydrated and healthier!”<span class="ref">2023-09-R011 · 5★ · B0BV1FPZY6</span></blockquote></li><li><b>Texture, feel &amp; comfort</b> – 4 positive mentions (13.8% of all reviews)<blockquote>“The inside is real soft and easy on my curly hair.”<span class="ref">2023-09-R005 · 5★ · B08GHS3TZL</span></blockquote></li><li><b>Ease of use &amp; application</b> – 3 positive mentions (10.3% of all reviews)<blockquote>“es bastante práctico”<span class="en">EN: it is quite practical</span><span class="ref">2023-09-R026 · 5★ · B0B5H1LVVX</span></blockquote></li></ol></div>
+    <div class="panel"><h3>Most criticised themes (negative mentions)</h3><ol><li><b>Packaging, delivery &amp; condition</b> – 2 negative mentions (6.9% of all reviews)<blockquote>“i waited almost two weeks”<span class="ref">2023-09-R029 · 1★ · B0CBBZ9MJ4</span></blockquote></li><li><b>Value for money</b> – 2 negative mentions (6.9% of all reviews)<blockquote>“It’s sad how you work hard for your money.”<span class="ref">2023-09-R029 · 1★ · B0CBBZ9MJ4</span></blockquote></li><li><b>Authenticity &amp; freshness</b> – 1 negative mentions (3.4% of all reviews)<blockquote>“The wig is not real. It’s a scam.”<span class="ref">2023-09-R029 · 1★ · B0CBBZ9MJ4</span></blockquote></li></ol></div>
+  </div>
+</section>
+
+<section>
+  <h2>6. Theme detail with evidence</h2>
+  <p class="note">Quotes are verbatim excerpts. References: review id · stars · product (parent ASIN). Non-English quotes carry an English gloss.</p>
+  <div class="theme-card"><h3>Effectiveness &amp; results</h3><div class="facts">15 reviews (51.7%) · 13 positive, 1 negative, 1 neutral, 0 mixed · net +80 · avg 4.87★ · share +12.6 pp, net +16 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“My hair looks and feels much more hydrated and healthier!”<span class="ref">2023-09-R011 · 5★ · B0BV1FPZY6</span></blockquote><blockquote>“ayuda bastante al momento de arregalarte las uñas”<span class="en">EN: it really helps a lot when doing your nails</span><span class="ref">2023-09-R026 · 5★ · B0B5H1LVVX</span></blockquote><blockquote>“I can say that the repellent works.”<span class="ref">2023-09-R022 · 5★ · B0BTLTVR1X</span></blockquote></div><div><h4>Negative</h4><blockquote>“Wouldn&#x27;t curl my hair”<span class="ref">2023-09-R013 · 3★ · B094XY76XD</span></blockquote></div></div><details><summary>Mixed and neutral examples</summary><blockquote>“Hope it does the trick”<span class="ref">2023-09-R019 · 5★ · B0BTLTVR1X</span></blockquote></details><details><summary>All 15 review references</summary><p class="note">2023-09-R001, 2023-09-R002, 2023-09-R003, 2023-09-R011, 2023-09-R013, 2023-09-R015, 2023-09-R016, 2023-09-R018, 2023-09-R019, 2023-09-R020, 2023-09-R021, 2023-09-R022, 2023-09-R023, 2023-09-R025, 2023-09-R026</p></details></div>
+<div class="theme-card"><h3>Ease of use &amp; application</h3><div class="facts">4 reviews (13.8%) · 3 positive, 1 negative, 0 neutral, 0 mixed · net +50 · avg 4.50★ · share +3.4 pp, net -16 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“es bastante práctico”<span class="en">EN: it is quite practical</span><span class="ref">2023-09-R026 · 5★ · B0B5H1LVVX</span></blockquote><blockquote>“Very easy to use.”<span class="ref">2023-09-R025 · 5★ · B0BM4GX6TT</span></blockquote><blockquote>“easy to handle”<span class="ref">2023-09-R006 · 5★ · B07CZ9T3WC</span></blockquote></div><div><h4>Negative</h4><blockquote>“Much harder than they made it look in the video”<span class="ref">2023-09-R013 · 3★ · B094XY76XD</span></blockquote></div></div><details><summary>All 4 review references</summary><p class="note">2023-09-R006, 2023-09-R013, 2023-09-R025, 2023-09-R026</p></details></div>
+<div class="theme-card"><h3>Texture, feel &amp; comfort</h3><div class="facts">4 reviews (13.8%) · 4 positive, 0 negative, 0 neutral, 0 mixed · net +100 · avg 4.75★ · share +2.3 pp, net +54 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“The inside is real soft and easy on my curly hair.”<span class="ref">2023-09-R005 · 5★ · B08GHS3TZL</span></blockquote><blockquote>“Doesn’t make your hair feel crunchy or sticky.”<span class="ref">2023-09-R024 · 5★ · B07H8VF1WT</span></blockquote><blockquote>“Brush’s are very smooth”<span class="ref">2023-09-R014 · 4★ · B07F27DK7C</span></blockquote></div><div><h4>Negative</h4><p class="note">None.</p></div></div><details><summary>All 4 review references</summary><p class="note">2023-09-R005, 2023-09-R006, 2023-09-R014, 2023-09-R024</p></details></div>
+<div class="theme-card"><h3>Value for money</h3><div class="facts">4 reviews (13.8%) · 2 positive, 2 negative, 0 neutral, 0 mixed · net +0 · avg 4.00★ · share +5.2 pp, net -34 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“I used half a capsule and it was plenty.”<span class="ref">2023-09-R025 · 5★ · B0BM4GX6TT</span></blockquote><blockquote>“Last forever, cheap”<span class="ref">2023-09-R027 · 5★ · B09QNWCGQK</span></blockquote></div><div><h4>Negative</h4><blockquote>“It’s sad how you work hard for your money.”<span class="ref">2023-09-R029 · 1★ · B0CBBZ9MJ4</span></blockquote><blockquote>“I wish they put more of the product for the price.”<span class="ref">2023-09-R002 · 5★ · B0BTLTVR1X</span></blockquote></div></div><details><summary>All 4 review references</summary><p class="note">2023-09-R002, 2023-09-R025, 2023-09-R027, 2023-09-R029</p></details></div>
+<div class="theme-card"><h3>Packaging, delivery &amp; condition</h3><div class="facts">3 reviews (10.3%) · 1 positive, 2 negative, 0 neutral, 0 mixed · net -33 · avg 3.33★ · share +2.3 pp, net -41 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“It came in a convenient, small tin box.”<span class="ref">2023-09-R021 · 5★ · B0BTLTVR1X</span></blockquote></div><div><h4>Negative</h4><blockquote>“i waited almost two weeks”<span class="ref">2023-09-R029 · 1★ · B0CBBZ9MJ4</span></blockquote><blockquote>“a nivel del panty viene rota”<span class="en">EN: arrives torn at the panty part</span><span class="ref">2023-09-R008 · 4★ · B07KJCBTM9</span></blockquote></div></div><details><summary>All 3 review references</summary><p class="note">2023-09-R008, 2023-09-R021, 2023-09-R029</p></details></div>
+<div class="theme-card"><h3>Scent &amp; fragrance</h3><div class="facts">3 reviews (10.3%) · 3 positive, 0 negative, 0 neutral, 0 mixed · net +100 · avg 5.00★ · share -8.3 pp, net +54 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“It has strong, but pleasant mint smell”<span class="ref">2023-09-R021 · 5★ · B0BTLTVR1X</span></blockquote><blockquote>“smells really good”<span class="ref">2023-09-R024 · 5★ · B07H8VF1WT</span></blockquote></div><div><h4>Negative</h4><p class="note">None.</p></div></div><details><summary>All 3 review references</summary><p class="note">2023-09-R019, 2023-09-R021, 2023-09-R024</p></details></div>
+<div class="theme-card"><h3>Durability &amp; build quality</h3><div class="facts">2 reviews (6.9%) · 1 positive, 1 negative, 0 neutral, 0 mixed · net +0 · avg 3.50★ · share -4.0 pp, net -22 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“Very nice quality comb”<span class="ref">2023-09-R012 · 5★ · B075V5NWSL</span></blockquote></div><div><h4>Negative</h4><blockquote>“Not great quality at all.”<span class="ref">2023-09-R009 · 2★ · B08PF914XC</span></blockquote></div></div><details><summary>All 2 review references</summary><p class="note">2023-09-R009, 2023-09-R012</p></details></div>
+<div class="theme-card"><h3>Staying power &amp; longevity</h3><div class="facts">2 reviews (6.9%) · 1 positive, 0 negative, 0 neutral, 1 mixed · net +50 · avg 5.00★ · share +2.2 pp, net -6 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“lasted for 6 days”<span class="ref">2023-09-R017 · 5★ · B0BTLTVR1X</span></blockquote></div><div><h4>Negative</h4><p class="note">None.</p></div></div><details><summary>Mixed and neutral examples</summary><blockquote>“I have not seen any fading in a week … I anticipate that it will fade a bit in the next few weeks”<span class="ref">2023-09-R025 · 5★ · B0BM4GX6TT</span></blockquote></details><details><summary>All 2 review references</summary><p class="note">2023-09-R017, 2023-09-R025</p></details></div>
+<div class="theme-card"><h3>Size, fit &amp; quantity</h3><div class="facts">2 reviews (6.9%) · 1 positive, 1 negative, 0 neutral, 0 mixed · net +0 · avg 3.50★ · share -0.8 pp, net -8 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“This thing fits on nice, easy, and snug.”<span class="ref">2023-09-R005 · 5★ · B08GHS3TZL</span></blockquote></div><div><h4>Negative</h4><blockquote>“Super Thin”<span class="ref">2023-09-R009 · 2★ · B08PF914XC</span></blockquote></div></div><details><summary>All 2 review references</summary><p class="note">2023-09-R005, 2023-09-R009</p></details></div>
+<div class="theme-card"><h3>Accuracy vs. description</h3><div class="facts">1 reviews (3.4%) · 1 positive, 0 negative, 0 neutral, 0 mixed · net +100 · avg 5.00★ · share -1.3 pp, net +112 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“This item works as described”<span class="ref">2023-09-R018 · 5★ · B0BTLTVR1X</span></blockquote></div><div><h4>Negative</h4><p class="note">None.</p></div></div><details><summary>All 1 review references</summary><p class="note">2023-09-R018</p></details></div>
+<div class="theme-card"><h3>Appearance &amp; aesthetics</h3><div class="facts">1 reviews (3.4%) · 1 positive, 0 negative, 0 neutral, 0 mixed · net +100 · avg 5.00★ · share -7.5 pp, net +22 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“Super cute for party”<span class="ref">2023-09-R007 · 5★ · B07W3G84HC</span></blockquote></div><div><h4>Negative</h4><p class="note">None.</p></div></div><details><summary>All 1 review references</summary><p class="note">2023-09-R007</p></details></div>
+<div class="theme-card"><h3>Authenticity &amp; freshness</h3><div class="facts">1 reviews (3.4%) · 0 positive, 1 negative, 0 neutral, 0 mixed · net -100 · avg 1.00★ · share +0.7 pp, net -44 vs previous month</div><div class="quotes"><div><h4>Positive</h4><p class="note">None.</p></div><div><h4>Negative</h4><blockquote>“The wig is not real. It’s a scam.”<span class="ref">2023-09-R029 · 1★ · B0CBBZ9MJ4</span></blockquote></div></div><details><summary>All 1 review references</summary><p class="note">2023-09-R029</p></details></div>
+<div class="theme-card"><h3>Gift &amp; occasion suitability</h3><div class="facts">1 reviews (3.4%) · 1 positive, 0 negative, 0 neutral, 0 mixed · net +100 · avg 5.00★ · share +0.4 pp, net +20 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“Bought for a first birthday party and they we’re a hit.”<span class="ref">2023-09-R007 · 5★ · B07W3G84HC</span></blockquote></div><div><h4>Negative</h4><p class="note">None.</p></div></div><details><summary>All 1 review references</summary><p class="note">2023-09-R007</p></details></div>
+<div class="theme-card"><h3>Ingredients &amp; safety</h3><div class="facts">1 reviews (3.4%) · 1 positive, 0 negative, 0 neutral, 0 mixed · net +100 · avg 5.00★ · share -0.4 pp, net +23 vs previous month</div><div class="quotes"><div><h4>Positive</h4><blockquote>“it’s a more natural way to keep rodents away”<span class="ref">2023-09-R002 · 5★ · B0BTLTVR1X</span></blockquote></div><div><h4>Negative</h4><p class="note">None.</p></div></div><details><summary>All 1 review references</summary><p class="note">2023-09-R002</p></details></div>
+<div class="theme-card"><h3>Returns &amp; seller service</h3><div class="facts">1 reviews (3.4%) · 0 positive, 0 negative, 1 neutral, 0 mixed · net +0 · avg 3.00★ · share +0.4 pp, net +20 vs previous month</div><div class="quotes"><div><h4>Positive</h4><p class="note">None.</p></div><div><h4>Negative</h4><p class="note">None.</p></div></div><details><summary>Mixed and neutral examples</summary><blockquote>“Returned it.”<span class="ref">2023-09-R013 · 3★ · B094XY76XD</span></blockquote></details><details><summary>All 1 review references</summary><p class="note">2023-09-R013</p></details></div>
+<div class="theme-card"><h3>Skin &amp; body reaction</h3><div class="facts">No mentions this month.</div></div>
+</section>
+
+<section>
+  <h2>7. Theme list governance</h2>
+  <p>Theme list version <b>3</b> with <b>16</b> active themes. Propose a candidate when an unmatched aspect appears in at least 5 reviews in the month, or at least 3 reviews in each of two consecutive months. Smaller aspects go on the watch list.</p>
+<p class="note">No new theme candidates this month.</p>
+<p class="note"><b>Watch list</b> (below the proposal threshold): rechargeable (1); social cause (1); social media influence (0); availability (0)</p>
+</section>
+
+<section>
+  <h2>8. Data quality and checks</h2>
+  <ul class='note'><li>Source file <code>All_Beauty_reviews_2023-09.csv</code>: 30 rows; 1 exact duplicates removed; 0 rows outside the month and 0 rows with invalid ratings excluded → <b>29</b> unique reviews.</li><li>Date coverage: 2023-09-01 to 2023-09-09 (7 days with reviews). Verified purchases: 100.0%. Distinct products (parent ASIN): 19.</li><li>Classification check: 29/29 reviews classified, 45 theme mentions, 0 errors, 0 warnings. Every quoted passage was verified as a verbatim excerpt of its review.</li><li>26 reviews (89.7%) mention at least one theme; 3 are too generic to tag (e.g. “Great”, “Love it”).</li><li>Metric sanity checks: passed. Summary numbers checked against computed outputs: passed.</li></ul><table><thead><tr><th>Largest products (parent ASIN)</th><th class='num'>Reviews</th><th class='num'>% of month</th></tr></thead><tbody><tr><td>B0BTLTVR1X</td><td class='num'>10</td><td class='num'>34.5%</td></tr><tr><td>B0BV1FPZY6</td><td class='num'>2</td><td class='num'>6.9%</td></tr><tr><td>B079WPYH6Q</td><td class='num'>1</td><td class='num'>3.4%</td></tr><tr><td>B0BC3MQD29</td><td class='num'>1</td><td class='num'>3.4%</td></tr><tr><td>B08GHS3TZL</td><td class='num'>1</td><td class='num'>3.4%</td></tr></tbody></table><p class='note'><b>Rating/text mismatches</b> – stars and written sentiment disagree, so star averages alone would mislead: 2023-09-R008 (4★, high stars, negative text)</p>
+</section>
+
+<section>
+  <h2>9. Method and definitions</h2>
+  <ul class="note">
+    <li><b>Reviews</b>: unique reviews dated in the month (UTC). Exact duplicates (same reviewer, product, timestamp and text) are counted once.</li>
+    <li><b>Average rating</b>: mean of star ratings. <b>% 1–2 stars</b>: share of reviews rated 1 or 2. <b>Month-to-month</b>: percentages change in percentage points (pp); counts and averages change in absolute terms and %.</li>
+    <li><b>Theme sentiment</b>: positive, negative, neutral (mentioned without judgement) or mixed (both sides within one review). Sentiment follows the review text, not the stars.</li>
+    <li><b>Net sentiment</b> = (positive − negative) ÷ reviews mentioning the theme × 100, range −100 to +100.</li>
+    <li><b>Theme list</b>: themes are added only after explicit approval and are never renamed, so trends stay comparable. A theme added this month has no previous-month value.</li>
+    <li>Quantities come from code (<code>scripts/</code>); the LLM only tags text and writes the summary, whose numbers are checked against the computed outputs.</li>
+  </ul>
+</section>
+
+<footer>Generated by scripts/render_report.py from outputs/2023-09/ using templates/report_template.html (v1).</footer>
+</main>
+</body>
+</html>

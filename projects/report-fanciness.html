@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do fancier annual reports go with higher profit? · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">Assignment 1 · LLM as a measurement tool</p>
+      <h1>Do fancier annual reports go with higher profit?</h1>
+      <p class="lede">I used an LLM to rate the visual design of 110 annual reports from the Nasdaq Copenhagen Main Market, then regressed net profit on that rating.</p>
+      <div class="tldr"><strong>In short:</strong> I found no reliable relationship: coefficient DKK 650m per design point, p = 0.564, R² = 0.003. Even a significant result would more likely run the other way, with profitable companies able to afford expensive design.</div>
+    </div>
+
+    <article>
+      <h2>Data</h2>
+      <ul>
+        <li><strong>Sample:</strong> 110 of the 111 companies on the Main Market. Shape Robotics had no 2025 profit figure in ORBIS.</li>
+        <li><strong>Profit:</strong> net income for the latest year, from ORBIS. Where a company's financial year differed from the calendar year, I checked the report's figure against ORBIS.</li>
+        <li><strong>Reports:</strong> downloaded by CVR number from the Danish Business Authority's register. I downloaded 11 by hand: those of foreign-registered companies and the ones where the register held only the 2024 version.</li>
+      </ul>
+
+      <h2>Using an LLM to measure</h2>
+      <p>Gemini rated each report from 1 to 5 based on eight sampled pages. Before rating, I reviewed Gemini's own definition of "fancy" and revised it so that only <em>visual design</em> counts: photography, colour, layout, typography and infographics. Content and financial performance were excluded, so that the rating could not quietly measure profit itself. I checked a pilot of five ratings against my own judgement before rating all 110 reports.</p>
+
+      <h2>Result</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Coefficient on fanciness</td><td class="n">DKK 649.8m per point</td></tr>
+            <tr><td>p-value</td><td class="n">0.564</td></tr>
+            <tr><td>95% confidence interval</td><td class="n">−DKK 1.6bn to +DKK 2.9bn</td></tr>
+            <tr><td>R²</td><td class="n">0.003</td></tr>
+            <tr><td>N</td><td class="n">110</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The interval includes zero, and fanciness explains 0.3% of the variation in profit. A few very large companies dominate profit (Novo Nordisk alone earned about DKK 102bn), and company size is an uncontrolled confounder. The AI rating also adds measurement error, because it is based on a sample of pages.</p>
+
+      <h2>Files</h2>
+      <ul class="files"><li><a href="../assets/reports/fanciness-and-profit.pdf">Written answer (PDF)</a></li></ul>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="policy-assistant.html">← Policy assistant</a>
+        <a href="exam-studio.html">Next: Exam practice website →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>

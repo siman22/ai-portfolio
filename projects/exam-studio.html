@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam practice website with diagnostic feedback · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">Assignment 2 · Build</p>
+      <h1>An exam practice website that explains <em>why</em> an answer is wrong</h1>
+      <p class="lede">A practice site for <em>Data Analytics in Accounting</em>, built only from that course's materials. The task was to improve on the lecturer's version, whose AI-suggested improvements he had already judged not useful.</p>
+      <div class="tldr"><strong>In short:</strong> When a student's wrong answer matches a typical mistake, the site names the likely cause. I found these causes by running each wrong method on the real course data, so the feedback is deterministic, reproducible and free, unlike an AI tutor's guesses. The site covers 91 diagnosed mistakes across 68 of the 135 questions.</div>
+      <ul class="files">
+        <li><a href="https://siman22.github.io/exam-studio-case/">Open the live website ↗</a></li>
+        <li><a href="https://github.com/siman22/exam-studio-case">Repository ↗</a></li>
+      </ul>
+    </div>
+
+    <article>
+      <h2>The improvement</h2>
+      <p>On the original site, a wrong answer just shows "incorrect", and a right answer ends the exercise. Mine gives feedback that teaches in both cases.</p>
+      <ul>
+        <li><strong>Wrong answer:</strong> if the student's number matches a known mistake, the site names the likely cause. For SQL questions it also shows the query that produces the student's number. The mistakes are the ones the course is about:
+          <ul>
+            <li>matching on PreparerID without BusinessUnitID;</li>
+            <li>mixing units, such as 25,900 M and dollars;</li>
+            <li>sign conventions for credits and returns;</li>
+            <li>using &gt; where a control says "or more";</li>
+            <li>counting groups instead of transaction lines.</li>
+          </ul>
+        </li>
+        <li><strong>Right answer:</strong> the site asks the follow-up an oral examiner would ask, such as "Why HAVING and not WHERE?". The student can then compare their explanation with a model answer, and "explained" is counted separately from "correct". This matters because the exam is oral.</li>
+        <li><strong>A built-in check:</strong> the build script rejects any diagnosis whose wrong method happens to give the correct answer. Two diagnoses were rejected for this reason.</li>
+      </ul>
+
+      <h2>Why this case was harder</h2>
+      <ul>
+        <li><strong>The materials define a goal, not a specification.</strong> Deciding what makes a good exam question was up to me.</li>
+        <li><strong>The answers had to be derived.</strong> Only two cases came with answer keys, so every other answer had to be worked out from the data and verified. One official key answer could not be reproduced.</li>
+        <li><strong>The data is deliberately messy.</strong> It comes as Word, Excel, pipe-delimited files saved as .csv, a CSV saved as .txt, and five SQLite databases. The questions have to spell out how to handle the mess, or they have several defensible answers.</li>
+        <li><strong>The databases are large.</strong> Two are 94 MB and 69 MB, above GitHub's upload limit, so they had to be compressed to fit a static site.</li>
+      </ul>
+
+      <h2>What it shows</h2>
+      <p>As AI makes software cheaper to build, deciding <em>what is worth building</em> becomes the scarce skill. This improvement came from knowing the course's typical errors, not from asking an AI for feature ideas. It also applies the trade-off between deterministic and probabilistic methods: where the cause of an error can be computed, computing it beats guessing.</p>
+
+      <h2>Files</h2>
+      <ul class="files"><li><a href="../assets/reports/exam-studio.pdf">Hand-in (PDF)</a></li></ul>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="report-fanciness.html">← Annual report fanciness</a>
+        <a href="cx-workflows.html">Next: Agent workflows →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>

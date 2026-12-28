@@ -149,6 +149,7 @@ figure img {
   border-radius: 6px;
   background: #fff;
 }
+figure.compact img { max-height: 30rem; width: auto; }
 figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.5rem; max-width: var(--measure); }
 
 .table-wrap { overflow-x: auto; margin: 1.25rem 0; max-width: 100%; }

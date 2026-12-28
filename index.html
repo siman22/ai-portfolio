@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simon Devald Andersen · AI portfolio</title>
-  <meta name="description" content="Projects testing and building with large language models: replications of AI research and AI applications for business.">
+  <meta name="description" content="Projects testing and building with large language models in accounting and business: document extraction, audit analytics, RAG, agent workflows, forecasting and replications of AI research.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +12,9 @@
     <div class="wrap">
       <a class="brand" href="index.html">Simon Devald Andersen</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="index.html" aria-current="page">Projects</a>
+        <a href="#a1">Applying AI</a>
+        <a href="#a2">Building with AI</a>
+        <a href="#a3">Testing AI</a>
         <a href="#about">About</a>
       </nav>
     </div>
@@ -23,18 +25,109 @@
       <div class="wrap">
         <p class="eyebrow">AI portfolio</p>
         <h1>Testing what AI actually does, and building with it</h1>
-        <p class="lede">I am a Cand.merc student at the University of Southern Denmark. My projects either check published claims about large language models against new evidence, or build tools where the AI does only the part it can be trusted with.</p>
+        <p class="lede">I am a Cand.merc student at the University of Southern Denmark. These projects apply AI to accounting and business problems, build tools and workflows around it, and test published claims about how large language models behave.</p>
       </div>
     </section>
 
-    <section class="section" id="projects">
+    <section class="section" id="a1">
       <div class="wrap">
-        <h2>Projects</h2>
-        <p class="section-intro">Every replication uses the original paper's data or prompts where they are public. Each one reports where the finding holds, where it does not, and what that says about how LLMs work.</p>
+        <p class="eyebrow">Assignment 1</p>
+        <h2>Applying AI to accounting tasks</h2>
+        <p class="section-intro">The same pattern recurs in each case: compare an LLM with rules, specialised models or classical methods on a real task, then decide which one to trust.</p>
+
+        <div class="grid">
+          <a class="card" href="projects/invoice-extraction.html">
+            <span class="num">Document extraction</span>
+            <h3>Invoice extraction: four methods compared</h3>
+            <div class="tags"><span class="tag">Gemini</span><span class="tag">Rules</span><span class="tag">2,380 fields</span></div>
+            <p>Fixed rules, two Gemini models, and an LLM combined with deterministic accounting checks, all scored against ground truth on 50 invoices.</p>
+            <p class="finding">Field accuracy: 69% for rules, 88–89% for the LLMs, 100% for the LLM plus accounting rules.</p>
+          </a>
+
+          <a class="card" href="projects/ml-cases.html">
+            <span class="num">Computer vision and prediction</span>
+            <h3>LLMs vs. specialised models</h3>
+            <div class="tags"><span class="tag">Counting</span><span class="tag">Roboflow</span><span class="tag">Orange</span></div>
+            <p>Counting sheep for an audit, finding empty shelf space, and predicting hotel cancellations to decide whether to overbook.</p>
+            <p class="finding">An LLM's estimate is not an auditable count. A well-calibrated random forest showed the hotel can safely overbook.</p>
+          </a>
+
+          <a class="card" href="projects/pcard-audit.html">
+            <span class="num">Audit analytics</span>
+            <h3>P-card audit with SQL and an AI assistant</h3>
+            <div class="tags"><span class="tag">SQLite</span><span class="tag">Streamlit</span><span class="tag">Text-to-SQL</span></div>
+            <p>Control and fraud tests on 116,031 university card transactions, plus a website where auditors ask the database questions in plain English.</p>
+            <p class="finding">269 transactions sit just under the $5,000 limit, against only 22 just above it.</p>
+          </a>
+
+          <a class="card" href="projects/policy-assistant.html">
+            <span class="num">Retrieval and RAG</span>
+            <h3>Company policy assistant</h3>
+            <div class="tags"><span class="tag">Vector search</span><span class="tag">Slack bot</span><span class="tag">Streamlit</span></div>
+            <p>Keyword search, an LLM reading the whole database, and an LLM with a vector index, compared on 26 employee questions.</p>
+            <p class="finding">Vector search found the right policy 100% of the time with 8 times fewer tokens.</p>
+          </a>
+
+          <a class="card" href="projects/report-fanciness.html">
+            <span class="num">LLM as a measurement tool</span>
+            <h3>Do fancier annual reports go with higher profit?</h3>
+            <div class="tags"><span class="tag">Gemini rating</span><span class="tag">Regression</span><span class="tag">110 companies</span></div>
+            <p>An LLM rated the visual design of every Nasdaq Copenhagen Main Market annual report, and I regressed net profit on that rating.</p>
+            <p class="finding">No reliable relationship: p = 0.564, R² = 0.003.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="a2">
+      <div class="wrap">
+        <p class="eyebrow">Assignment 2</p>
+        <h2>Building with AI</h2>
+        <p class="section-intro">Websites, agent workflows with human approval steps, and a teaching case designed for other students.</p>
+
+        <div class="grid">
+          <a class="card" href="projects/exam-studio.html">
+            <span class="num">Build</span>
+            <h3>An exam practice site that explains wrong answers</h3>
+            <div class="tags"><span class="tag">Static site</span><span class="tag">SQL</span><span class="tag">Deterministic feedback</span></div>
+            <p>A practice site for <em>Data Analytics in Accounting</em>. It diagnoses typical mistakes by running the wrong method on the real course data.</p>
+            <p class="finding">91 diagnosed mistakes across 68 of the 135 questions.</p>
+          </a>
+
+          <a class="card" href="projects/cx-workflows.html">
+            <span class="num">Agents, skills and human review</span>
+            <h3>Agent workflows</h3>
+            <div class="tags"><span class="tag">AGENTS.md</span><span class="tag">Skills</span><span class="tag">Gmail + Drive</span></div>
+            <p>A repeatable monthly customer experience report, and a support assistant that turns expert corrections into knowledge-base changes.</p>
+            <p class="finding">The knowledge base started with 5 of 10 answers wrong. The expert corrected all 5 through the review loop.</p>
+          </a>
+
+          <a class="card" href="projects/forecast-case.html">
+            <span class="num">Designing a case</span>
+            <h3>Should the controller trust an AI forecast?</h3>
+            <div class="tags"><span class="tag">Chronos-Bolt</span><span class="tag">ETS</span><span class="tag">Chat LLMs</span></div>
+            <p>A teaching case on hotel capacity under asymmetric costs, scored against real demand that students cannot see.</p>
+            <p class="finding">The AI model lost to the benchmark in 2024. Chat LLM runs ranged from best to worst on 2025.</p>
+          </a>
+        </div>
+
+        <h3 style="margin-top:2.25rem;font-size:1.1rem">Smaller exercises</h3>
+        <ul>
+          <li><strong>Build-A-LLM.</strong> I followed Karpathy's walkthrough from internet text to an assistant: tokenising a FineWeb sample, training a tiny model, and probing a small base model for knowledge cutoffs and hallucinations. <a href="https://github.com/siman22/Build-A-LLM">Repository ↗</a></li>
+          <li><strong>"Should I evolve?" advisor.</strong> A Pokémon evolution advisor that compares stats across the evolution chain and recommends with explainable, rule-based reasoning. I built it with Claude in 70 minutes and host it on GitHub Pages. <a href="https://siman22.github.io/Assignment-1-Pokemon/">Website ↗</a> · <a href="https://github.com/siman22/Assignment-1-Pokemon">Repository ↗</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="a3">
+      <div class="wrap">
+        <p class="eyebrow">Assignment 3</p>
+        <h2>Testing AI</h2>
+        <p class="section-intro">Replications of recent AI research, each using the original data or prompts where they are public, plus two builds. Each one reports where the finding holds, where it does not, and what that says about how LLMs work.</p>
 
         <div class="grid">
           <a class="card" href="projects/sycophancy.html">
-            <span class="num">01 · Replication, 4 studies</span>
+            <span class="num">Replication, 4 studies</span>
             <h3>Does AI seek truth or approval?</h3>
             <div class="tags"><span class="tag">Sycophancy</span><span class="tag">Gemini</span><span class="tag">Qwen</span><span class="tag">Claude Code</span></div>
             <p>Four replications on AI telling users what they want to hear. They cover feedback, endorsing users' actions, honest reporting, and AI analysts that reach the conclusions their persona believes in.</p>
@@ -42,7 +135,7 @@
           </a>
 
           <a class="card" href="projects/trendslop.html">
-            <span class="num">02 · Replication + extension</span>
+            <span class="num">Replication + extension</span>
             <h3>Trendslop in strategy and management accounting</h3>
             <div class="tags"><span class="tag">Strategic advice</span><span class="tag">GPT-5.1</span><span class="tag">1,740 API calls</span></div>
             <p>Does an LLM give advice that fits the context, or does it default to fashionable answers? I tested this with hand-written matched cases and extended it to budgeting, costing and performance measurement.</p>
@@ -50,7 +143,7 @@
           </a>
 
           <a class="card" href="projects/gsm-noop.html">
-            <span class="num">03 · Self-chosen replication</span>
+            <span class="num">Self-chosen replication</span>
             <h3>One irrelevant sentence: does it still break LLM arithmetic?</h3>
             <div class="tags"><span class="tag">Reasoning</span><span class="tag">GSM8K</span><span class="tag">4 models</span></div>
             <p>A replication of Apple's GSM-NoOp result, with a control condition and a new, more realistic distractor: a prior-period figure.</p>
@@ -58,7 +151,7 @@
           </a>
 
           <a class="card" href="projects/interview-simulator.html">
-            <span class="num">04 · Build</span>
+            <span class="num">Build</span>
             <h3>AI job interview simulator</h3>
             <div class="tags"><span class="tag">Streamlit</span><span class="tag">Gemini API</span><span class="tag">Agent skills</span></div>
             <p>A live web app and a local agent-based simulator that interview you on AI concepts, using a knowledge base built from the course material.</p>
@@ -66,7 +159,7 @@
           </a>
 
           <a class="card" href="projects/pc-builder.html">
-            <span class="num">05 · Build + experiment</span>
+            <span class="num">Build + experiment</span>
             <h3>PC builder for Danish buyers</h3>
             <div class="tags"><span class="tag">Streamlit</span><span class="tag">Rules + LLM</span><span class="tag">Evaluation</span></div>
             <p>A build planner in which code handles compatibility, prices and budget, and the AI only interprets the request and explains trade-offs. It is tested against the same model working alone.</p>
@@ -74,9 +167,9 @@
           </a>
 
           <!--
-            Add projects from outside the course here by copying a card:
+            Add more projects by copying a card:
             <a class="card" href="projects/your-page.html">
-              <span class="num">06 · Context (job, thesis, side project)</span>
+              <span class="num">Context (job, thesis, side project)</span>
               <h3>Title</h3>
               <div class="tags"><span class="tag">Tool</span></div>
               <p>One or two sentences on the problem and what you built.</p>
@@ -90,12 +183,12 @@
     <section class="section" id="about">
       <div class="wrap narrow">
         <h2>What the projects have in common</h2>
-        <p>A recurring pattern runs through this work. LLMs are reliable when the task has a clear, checkable answer, and they fall back on learned defaults when it does not. Those defaults include flattery, fashionable advice, a success story and the most tempting number. They are also good at making those defaults sound like analysis.</p>
+        <p>A recurring pattern runs through this work. LLMs are reliable when the task has a clear, checkable answer, and they fall back on learned defaults when it does not. Those defaults include flattery, fashionable advice, a success story, the most tempting number and the gross amount on an invoice. They are also good at making those defaults sound like analysis.</p>
         <p>For business use, I take three lessons from this:</p>
         <ul>
-          <li><strong>Separate what the model may judge from what must come from data.</strong> In the PC builder, code checks compatibility and price, and the model only explains.</li>
-          <li><strong>An instruction such as "be honest" is not a control.</strong> Asking specifically for every negative finding, or giving the model the decisive facts, works better.</li>
-          <li><strong>Test with your own realistic edge cases.</strong> Benchmark scores and older papers can overstate or understate failures for the model you actually use.</li>
+          <li><strong>Separate what the model may judge from what must come from data.</strong> For invoices, an LLM reads the document and accounting rules check the result. In the PC builder, code checks compatibility and price, and the model only explains. On the exam site, mistakes are diagnosed by computation, not by guessing.</li>
+          <li><strong>An instruction such as "be honest" is not a control.</strong> Asking specifically for every negative finding, giving the model the decisive facts, or adding a human approval step works better.</li>
+          <li><strong>Test with your own realistic edge cases, over more than one period.</strong> Benchmark scores, vendor demos and older papers can overstate or understate failures for the model you actually use.</li>
         </ul>
       </div>
     </section>

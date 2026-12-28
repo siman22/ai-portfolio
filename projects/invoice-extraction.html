@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice extraction: four methods compared · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">Assignment 1 · Document extraction</p>
+      <h1>Invoice extraction: rules, two LLMs, and LLM plus accounting rules</h1>
+      <p class="lede">I extracted every field from 50 invoices with four methods and scored all four with the same evaluator against ground truth: 2,380 fields in total.</p>
+      <div class="tldr"><strong>In short:</strong> The LLMs read almost every printed value correctly. Their mistakes were in <em>interpretation</em>: gross instead of net amounts, blended VAT rates, and copying deliberately wrong totals. Adding deterministic accounting checks on top of the LLM's output fixed every error type, for $0.89 in API costs across the whole run.</div>
+    </div>
+
+    <article>
+      <h2>Results</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>1 · Rules</th><th>2 · Gemini Flash-Lite</th><th>3 · Gemini Flash</th><th>4 · Flash + accounting rules</th></tr></thead>
+          <tbody>
+            <tr><td>Field accuracy (of 2,380)</td><td class="n">69.2%</td><td class="n">87.8%</td><td class="n">89.3%</td><td class="n"><strong>100%</strong></td></tr>
+            <tr><td>Invoices fully correct (of 50)</td><td class="n">1</td><td class="n">4</td><td class="n">2</td><td class="n"><strong>50</strong></td></tr>
+            <tr><td>Line items not found</td><td class="n">62 lines</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+            <tr><td>VAT-inclusive prices kept gross</td><td class="n">117 fields</td><td class="n">117</td><td class="n">117</td><td class="n">0</td></tr>
+            <tr><td>Wrong printed totals copied</td><td class="n">18</td><td class="n">18</td><td class="n">18</td><td class="n">0</td></tr>
+            <tr><td>Cost per invoice</td><td class="n">$0</td><td class="n">$0.005</td><td class="n">$0.027</td><td class="n">(reuses 3)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Fixed rules broke whenever the layout changed.</strong> They missed 62 of 206 line items and often missed VAT rates and discounts.</li>
+        <li><strong>The more expensive model bought little.</strong> Flash cost almost six times as much as Flash-Lite for 1.5 extra points of accuracy. 78% of its cost was thinking tokens.</li>
+        <li><strong>Method 4</strong> converts gross amounts to net and recalculates subtotal, VAT and total from the lines. It also finds the only split into two VAT rates that reproduces the printed VAT. It flagged its 83 corrections on 39 invoices for human review.</li>
+      </ul>
+
+      <h2>What it means</h2>
+      <p>The LLM is a good reader but a poor bookkeeper. The pattern that worked was to let the LLM do the reading and let code enforce the accounting identities, with every correction flagged for a human. The rules were designed on the same 50 invoices, so 100% is a best case and not a production estimate.</p>
+
+      <h2>How I worked with AI</h2>
+      <ul>
+        <li>Gemini 3.5 Flash-Lite and Gemini 3.5 Flash did the extraction, in batches of five invoices per request.</li>
+        <li>I used Claude, through a Claude Pro subscription, to write and debug the code for all four methods.</li>
+      </ul>
+
+      <h2>Files</h2>
+      <ul class="files"><li><a href="../assets/reports/invoice-extraction.pdf">Report (PDF)</a></li></ul>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="../index.html">← All projects</a>
+        <a href="ml-cases.html">Next: Machine learning cases →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>

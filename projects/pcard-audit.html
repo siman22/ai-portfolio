@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P-card audit with SQL and an AI assistant · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">Assignment 1 · Audit analytics</p>
+      <h1>Auditing a university's purchasing cards with SQL and an AI assistant</h1>
+      <p class="lede">An internal audit of all 2014 purchasing-card transactions at Oklahoma State University: 116,031 transactions. It covers control tests, forensic fraud tests, and a website where auditors can ask the database questions in plain English.</p>
+      <ul class="files">
+        <li><a href="https://assignment-1-pcards-h5kr9aap4a5wpixdacx9xr.streamlit.app/">Open the live website ↗</a></li>
+        <li><a href="https://github.com/siman22/Assignment-1-pcards">Repository ↗</a></li>
+      </ul>
+    </div>
+
+    <article>
+      <h2>Control tests</h2>
+      <p>Each control from the university's P-card procedure became a SQLite query. Seven controls were given, and I defined seven more myself, on fuel, flowers, gifts, cash, internal vendors, recurring agreements and alcohol. Examples:</p>
+      <ul>
+        <li><strong>Single-transaction limit ($5,000):</strong> 33 breaches, the largest $29,731.61.</li>
+        <li><strong>Split purchases</strong> (same cardholder, same vendor, same day, combined total over $5,000): 254 transactions in 66 groups.</li>
+        <li><strong>Alcohol:</strong> 12 transactions. One cardholder accounts for 90% of the $19,409, all at one bottle shop, and each purchase sits just under the limit.</li>
+        <li><strong>Cash and ATM:</strong> no transactions in 2014. I read this as evidence that the issuer blocks those merchant codes at the point of sale, which is the stronger control design.</li>
+      </ul>
+
+      <h2>Forensic fraud tests</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Test</th><th>Finding</th></tr></thead>
+          <tbody>
+            <tr><td>Benford's law, first digit</td><td>112,140 amounts conform closely, with no digit off by more than 0.58 pp. This indicates low fraud risk at population level, but it clears no individual transaction.</td></tr>
+            <tr><td>Possible duplicates</td><td>1,732 groups worth $1.09m. I prioritised the 1,153 <em>pairs</em>, because groups of 11 or more look like genuine repeat purchases.</td></tr>
+            <tr><td>Round amounts</td><td>160 transactions. 20 land on exactly $5,000, the limit, against only 6 at $4,000.</td></tr>
+            <tr><td>Bunching below the limit (my test)</td><td>269 transactions between $4,500 and $4,999 against only 22 between $5,000 and $5,499. 93 transactions sit in the last $100 below the limit.</td></tr>
+            <tr><td>Single-cardholder vendors (my test)</td><td>10 vendors received over $20,000 from exactly one cardholder. Most are specialist clinical suppliers, and two stand out for follow-up.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Every conclusion separates a <em>flag</em> from a <em>violation</em> and names the evidence that would resolve it, such as receipts, vendor master files or conflict-of-interest disclosures.</p>
+
+      <h2>The auditor website</h2>
+      <ul>
+        <li><strong>Ask a question:</strong> auditors pick a year and ask in plain English. Gemini returns a SQL query and an explanation. The app checks that the query is read-only before running it, then shows the explanation, the query, the results and a CSV download.</li>
+        <li><strong>Prohibited-purchase search:</strong> separate keyword searches on the description and vendor fields, for categories such as alcohol, gift cards and postage. This tab uses a fixed SQL template with bound parameters and makes no LLM call, so its results are deterministic.</li>
+        <li>The Gemini key is kept in Streamlit's secrets and is excluded from the repository.</li>
+      </ul>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="ml-cases.html">← Machine learning cases</a>
+        <a href="policy-assistant.html">Next: Policy assistant →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>
