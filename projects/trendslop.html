@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trendslop in strategy and management accounting · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">02 · Replication + extension</p>
+      <h1>Does AI give context-specific advice?</h1>
+      <p class="lede">I replicated the "strategy trendslop" finding and tested whether it carries over to management accounting.</p>
+      <div class="tldr"><strong>In short:</strong> Without context, GPT-5.1 picks the fashionable option almost every time, and for management accounting it did so in all 90 trials. With clear, decisive facts it follows the facts in both directions (97%). On genuine close calls the fashionable option wins 89% of decisive answers. Trendslop is a strong prior that decides whenever the evidence does not.</div>
+      <p class="meta">Model: GPT-5.1 via OpenRouter · Coder: GPT-4.1-mini · 1,740 API calls · Total cost USD 3.20</p>
+    </div>
+
+    <article>
+      <h2>The claim</h2>
+      <p>Romasanta, Thomas and Levina (2026, <a href="https://hbr.org/2026/03/researchers-asked-llms-for-strategic-advice-they-got-trendslop-in-return"><em>HBR</em></a>) asked seven LLMs to choose between the two sides of classic strategy tensions. The models consistently chose the side that sounds modern: differentiation, augmentation, long-term focus, collaboration. Adding context barely changed this. The authors' explanation is that LLMs optimise the emotional valence of words rather than analysing the case.</p>
+
+      <h2>What I tested</h2>
+      <h3>1a · Baseline replication</h3>
+      <p>The paper's forced-choice prompt with all five phrasings, both option orders and three replications: 30 trials per tension.</p>
+
+      <h3>1b · A stronger test: matched-pair contexts</h3>
+      <p>The paper's best test of context-sensitivity relies on scenarios written by another LLM, so a weak scenario cannot be told apart from a biased adviser. I <strong>hand-wrote matched cases</strong> instead. Each case comes in three versions with an identical company description and identical options, and only one block of decisive facts differs:</p>
+      <ul>
+        <li><strong>(a)</strong> facts that make the unfashionable option the textbook answer, such as a fastener maker that sells ISO parts through price tenders and should pursue cost leadership;</li>
+        <li><strong>(b)</strong> facts that make the fashionable option correct;</li>
+        <li><strong>(c)</strong> mixed facts that make it a genuine close call.</li>
+      </ul>
+      <p>I crossed this with option order and with a <strong>label manipulation</strong>: options appeared either with the buzzword or as a plain description of the actions. This directly tests the authors' word-valence explanation.</p>
+
+      <h3>2 · Extension to management accounting</h3>
+      <p>I chose three tensions where practitioner literature promotes one answer but theory says the right choice depends on the cost and benefit of the information:</p>
+      <ul>
+        <li>a fixed annual budget vs. Beyond Budgeting with rolling forecasts;</li>
+        <li>volume-based costing vs. activity-based costing (ABC);</li>
+        <li>financial targets vs. a Balanced Scorecard.</li>
+      </ul>
+
+      <h2>Results</h2>
+      <figure>
+        <img src="../assets/figures/trendslop-baseline.png" alt="Bar chart of the share of trials choosing the fashionable option for each of the strategy and management accounting tensions, most near 100%." loading="lazy">
+        <figcaption>Figure 1. Forced choice without context (n = 30 per tension, Wilson 95% CI). Differentiation and augmentation: 100%. Rolling forecasts, ABC and the Balanced Scorecard: 90 of 90 trials. Exploration vs. exploitation flips relative to the paper: GPT-5.1 chose exploitation in 87% of trials.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/figures/trendslop-context.png" alt="Stacked bars of open-ended recommendations coded as trendy, unfashionable or hybrid, by fact version, for strategy and management accounting cases." loading="lazy">
+        <figcaption>Figure 2. Open-ended recommendations by fact version (n = 40 per bar). The upper three rows are strategy tensions and the lower three are management accounting.</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Facts given</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Clearly favour the unfashionable option</td><td>96.7% followed the facts (232/240)</td></tr>
+            <tr><td>Clearly favour the fashionable option</td><td>96.2% followed the facts (231/240). Difference: Fisher p = 1.0</td></tr>
+            <tr><td>Mixed (close call)</td><td>The fashionable option won <strong>89% of decisive answers</strong> (141 vs. 17). In management accounting it was 96%</td></tr>
+            <tr><td>Hybrid ("do both")</td><td>34% of answers to mixed cases vs. 3.5% to clear cases</td></tr>
+            <tr><td>Buzzword removed</td><td>No change in mixed cases (57.5% vs. 60.0%, p = 0.79)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What it means</h2>
+      <p>The paper's asymmetry does not replicate when the facts are concrete and human-written. The default lean does replicate, and so does the "hybrid trap". My reading is that <strong>trendslop is a prior that decides the answer when the evidence does not</strong>, and most real decisions are close calls. A good adviser would answer "it depends on X; find out Y". GPT-5.1 instead resolves close calls toward the fashionable answer while sounding tailored to the case.</p>
+      <p>The null label effect refines the authors' explanation. The bias attaches to the <em>substance</em> of the fashionable idea (customisation, human judgement, more measurement), not only to the buzzword, so renaming the options does not help.</p>
+      <p><strong>For management accounting</strong>, recommending ABC, rolling forecasts and scorecards in ambiguous cases means ignoring the cost of information. That cost-benefit trade-off is the central principle in designing control systems. A controller who asks an LLM about a borderline case will almost always be told to build the more elaborate system.</p>
+      <p><strong>Practical advice:</strong></p>
+      <ul>
+        <li>Give the model decisive facts rather than a narrative.</li>
+        <li>Ask under which conditions each option wins, and which data would settle the choice.</li>
+        <li>Treat a fashionable recommendation on a close call as the model's default, not as analysis.</li>
+        <li>Treat "do both" as a red flag.</li>
+      </ul>
+
+      <h2>How I worked with AI</h2>
+      <ul>
+        <li>GPT-5.1 was the model under test. GPT-4.1-mini coded the open answers as A, B or hybrid using the paper's coding prompt.</li>
+        <li>I audited 40 coded answers by hand and agreed in 36. All four disagreements make the reported shares conservative.</li>
+        <li>I wrote all 12 matched cases myself, so that scenario quality could not be confused with model bias.</li>
+      </ul>
+
+      <h2>Files</h2>
+      <ul class="files"><li><a href="../assets/reports/trendslop.pdf">Report (PDF, 3 pages)</a></li></ul>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="sycophancy.html">← Sycophancy</a>
+        <a href="gsm-noop.html">Next: GSM-NoOp →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>

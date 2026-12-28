@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI job interview simulator · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">04 · Build</p>
+      <h1>AI job interview simulator</h1>
+      <p class="lede">A practice interviewer for an entry-level business role involving AI. It comes in two versions: a website connected to an LLM through an API, and a local simulator run by a coding agent through <code>AGENTS.md</code> and a skill file.</p>
+      <ul class="files">
+        <li><a href="https://siman22-ai-interview-simulator.streamlit.app/">Open the live website ↗</a></li>
+        <li><a href="https://github.com/siman22/ai-interview-simulation">Repository ↗</a></li>
+      </ul>
+    </div>
+
+    <article>
+      <h2>Website version</h2>
+      <p>The website is a Streamlit app on Streamlit Community Cloud, connected to Google Gemini. The API key is kept in Streamlit's secrets and never reaches the browser.</p>
+      <ul>
+        <li>It asks <strong>one question and waits</strong> for the answer, then asks a <strong>second, harder question</strong> (a short business scenario) and waits again. Only then does it give feedback.</li>
+        <li>Topics are drawn at random from the course concepts. The condensed knowledge base is sent as the system instruction, so questions and judgments are grounded in the course material rather than in the model's general knowledge.</li>
+        <li>Feedback covers a verdict per question, strengths, knowledge gaps, incorrect answers, model answers, and which video to review. The transcript can be downloaded.</li>
+      </ul>
+
+      <h2>Project version</h2>
+      <p>The project version is a local simulator that any coding agent reading <code>AGENTS.md</code> can run, such as Claude Code or Codex. Typing <strong>"Start an interview"</strong> launches it.</p>
+      <ul>
+        <li>About <strong>five minutes</strong> long, with six questions asked one at a time. Difficulty rises from basic definitions (L1), through explanation and comparison (L2), to applied business scenarios (L3).</li>
+        <li>No feedback is given during the interview. At the end it reports strengths, knowledge gaps and incorrect answers, and points to the exact source file to review.</li>
+        <li>Each transcript is saved automatically.</li>
+      </ul>
+
+      <h2>Knowledge base</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Source</th><th>Contents</th></tr></thead>
+          <tbody>
+            <tr><td><code>knowledge/concepts.md</code></td><td>Key points, common mistakes and graded questions (L1–L3) for 32 course concepts</td></tr>
+            <tr><td><code>knowledge/transcripts/</code></td><td>Karpathy's <em>Deep Dive into LLMs</em> and 24 IBM Technology videos, from LLMs and RAG to prompt injection and LLM-as-judge</td></tr>
+            <tr><td><code>knowledge/coursera/</code></td><td>The 13 readings of Anthropic Academy's <em>AI Capabilities and Limitations</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Design choices</h2>
+      <ul>
+        <li><strong>A condensed concept file, not raw transcripts, for judging answers.</strong> Each concept's key points and common mistakes give the interviewer an explicit standard to grade against, so feedback is less dependent on what the model happens to believe.</li>
+        <li><strong>Context engineering instead of retrieval.</strong> The website sends the whole condensed concept file as its system instruction, so the model always sees every concept's standard.</li>
+        <li><strong>Routing through <code>AGENTS.md</code> and a skill.</strong> <code>AGENTS.md</code> works across agents, and the skill's description lets Claude Code find it on its own.</li>
+      </ul>
+
+      <h2>Transcripts</h2>
+      <ul class="files">
+        <li><a href="https://github.com/siman22/ai-interview-simulation/blob/main/transcripts/interview_web_2026-12-17_1852.md">Website interview ↗</a></li>
+        <li><a href="https://github.com/siman22/ai-interview-simulation/blob/main/transcripts/interview_2026-12-17_2012.md">Project interview ↗</a></li>
+      </ul>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="gsm-noop.html">← GSM-NoOp</a>
+        <a href="pc-builder.html">Next: PC builder →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>

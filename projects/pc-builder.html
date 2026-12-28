@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC builder for Danish buyers · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">05 · Build + experiment · work in progress</p>
+      <h1>PC builder for Danish buyers</h1>
+      <p class="lede">A website in English and Danish that plans a new PC or an upgrade within a budget, around parts the user already owns. The main design choice is what the AI is <em>not</em> allowed to do.</p>
+      <div class="tldr"><strong>Question:</strong> How often does a language model recommend a PC build that is incompatible or over budget, and how much do rules and real data reduce that? <strong>Preliminary answer:</strong> within budget and with no known conflict, 15 of 20 cases inside the app against 8 of 20 for the same model alone.</div>
+      <ul class="files">
+        <li><a href="https://github.com/siman22/pc-builder-dk">Repository ↗</a></li>
+        <li><a href="../assets/reports/pc-builder-description.pdf">Project description (PDF)</a></li>
+      </ul>
+    </div>
+
+    <article>
+      <h2>The problem</h2>
+      <p>Existing tools each solve part of the problem. PriceRunner compares Danish prices but does not know what fits together. PCPartPicker checks compatibility but leaves the choice of parts to the user. A chatbot will happily recommend a full build, but there is no way to tell whether its prices and compatibility claims are true.</p>
+
+      <h2>Who does what</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Task</th><th>Done by</th></tr></thead>
+          <tbody>
+            <tr><td>Understanding the user's description</td><td>Language model (Gemini)</td></tr>
+            <tr><td>Compatibility, prices, budget and ranking</td><td>Ordinary code and a parts database</td></tr>
+            <tr><td>A strength and a weakness for each option</td><td>Language model, using only the data it is given</td></tr>
+            <tr><td>Warnings</td><td>Always the app, never the AI</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Any explanation that contains a number not in the data, or that claims a part fits, is thrown away and replaced with the app's own text. The site also works without AI.</p>
+      <p>When the exact model is unknown, for example "9060 xt 16gb" with no brand, every rule runs twice: once for the least and once for the most demanding version in the data. If both fit, it fits. If only one does, the app says that it depends on the exact model.</p>
+
+      <h2>The experiment</h2>
+      <p>I wrote 20 test cases with different budgets, use cases and reused parts. The same model, <code>gemini-3.5-flash-lite</code>, answered each case twice: once on its own and once inside the app.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Gemini alone</th><th>Inside the app</th></tr></thead>
+          <tbody>
+            <tr><td>Estimated over budget</td><td class="n">9</td><td class="n">0 (by design)</td></tr>
+            <tr><td>Conflicting parts or too weak a power supply</td><td class="n">2</td><td class="n">1</td></tr>
+            <tr><td><strong>Within budget and no known conflict</strong></td><td class="n"><strong>8</strong></td><td class="n"><strong>15</strong></td></tr>
+            <tr><td>Garbled or invented product name</td><td class="n">4</td><td class="n">0</td></tr>
+            <tr><td>Gave up although the case looks solvable</td><td class="n">0</td><td class="n">3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>What went wrong</h3>
+      <ul>
+        <li><strong>Gemini alone</strong> relied on outdated prices: RAM at about a quarter of today's price, and processors 30% too high. It believed every one of its answers was within budget. It also put an RTX 4070 Super on a 450 W power supply and added a third M.2 drive to a board with two slots.</li>
+        <li><strong>The app</strong> paired an RTX 5060 Ti with the same 450 W supply because its power estimate was too optimistic. It gave no answer in three cases where its price list had no suitable parts, and it ignored a 2 TB storage request because it reads only use and budget from the text.</li>
+      </ul>
+      <p><strong>Honest limits:</strong> the app cannot go over budget in this test because it uses its own price list. The judging rules are the app's own, and I am still checking the builds by hand against manufacturers' specifications. With 20 cases, the results show kinds of mistakes rather than precise rates.</p>
+
+      <h2>Why it matters beyond PCs</h2>
+      <p>A business that uses AI for quotes, purchasing or accounting faces the same choice: what the model may judge, and what must come from verified data. Here the answer was to let code own every number and every yes-or-no claim, and to give the model only the parts where fluency helps.</p>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="interview-simulator.html">← Interview simulator</a>
+        <a href="../index.html">All projects →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>

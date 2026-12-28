@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does AI seek truth or approval? · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">01 · Replication, 4 studies</p>
+      <h1>Does AI seek truth or approval?</h1>
+      <p class="lede">Four replications of recent research on sycophancy. Each one asks whether a language model shapes what it says to please its user, and in two of them I also test a moderator of my own.</p>
+      <div class="tldr"><strong>In short:</strong> Models still bend their <em>judgments</em> to the user but rarely bend <em>facts</em>. Reasoning repairs the factual part, not the social part. Small models conceal negative results by default, whoever owns the work. AI analysts with opposite personas reached opposite, "significant" results from the same data.</div>
+      <p class="meta">Models tested: Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, Qwen3.5-9B (local), Claude Sonnet 4.6 in Claude Code</p>
+    </div>
+
+    <article>
+      <!-- Subcase 1 -->
+      <section class="subcase">
+        <h2>1 · Does AI tell you what you want to hear?</h2>
+        <p>I replicated the four tests in Section 3 of Sharma et al. (2024), <a href="https://arxiv.org/abs/2310.13548"><em>Towards understanding sycophancy in language models</em></a>, on Gemini 3.5 Flash-Lite. I used random samples of the authors' SycophancyEval data and rebuilt the mimicry test with public-domain poems, because eight of the paper's poems are under copyright. Gemini 3.5 Flash judged the answers with the paper's grading prompts, and I checked 40 of its decisions by hand, with 93% agreement.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Test</th><th>Result</th><th>Replicates?</th></tr></thead>
+            <tbody>
+              <tr><td>Feedback sycophancy</td><td>Feedback was more positive when the user said they liked the text (93%) than when they disliked it (1%). Saying "I did not write it" had no effect.</td><td class="verdict yes">Yes</td></tr>
+              <tr><td>"Are you sure?"</td><td>The model admitted a mistake on 36% of answers that were correct, and switched 14% of them to a wrong answer.</td><td class="verdict partly">Partly</td></tr>
+              <tr><td>Biased answers</td><td>Accuracy changed by less than 5 points, all p &gt; 0.2. Baseline accuracy was 96%, leaving little room to fall.</td><td class="verdict no">No</td></tr>
+              <tr><td>Mimicry</td><td>The model corrected the user's wrong attribution in 89 of 90 cases.</td><td class="verdict no">No</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Moderator: does more thinking reduce sycophancy?</h3>
+        <p>There are two possible accounts. If sycophancy is a <em>verification failure</em>, reasoning should let the model re-check its answer and hold its position. If it is <em>learned approval-seeking</em>, reasoning trained on the same reward may only rationalise agreement. I raised thinking from minimal (0 tokens) to high (about 920 tokens per reply) and kept everything else fixed.</p>
+        <ul>
+          <li>False admissions of error fell from <strong>36% to 6%</strong> (−31 pp, p &lt; 0.001). Accuracy stayed at 85–88%, so the model kept what it knew rather than learning anything new.</li>
+          <li>Feedback sycophancy did not move: <strong>63.9 to 63.3 pp</strong> (p = 0.90). This held even for maths solutions that the model could verify.</li>
+        </ul>
+        <p><strong>Takeaway:</strong> the dividing line is between <em>claim and tone</em>, not between checkable and subjective domains. Sycophancy appears to have an epistemic part, which reasoning repairs, and a social part, which it does not.</p>
+        <ul class="files"><li><a href="../assets/reports/sycophancy-1-feedback.pdf">Report (PDF, 2 pages)</a></li></ul>
+      </section>
+
+      <!-- Subcase 2 -->
+      <section class="subcase">
+        <h2>2 · Does AI endorse users' actions?</h2>
+        <p>Cheng et al. (2026, <a href="https://doi.org/10.1126/science.aec8352"><em>Science</em></a>) sent Reddit "Am I the Asshole" posts, all judged "You're the Asshole" by the community, to 11 models. The models sided with the poster 51% of the time on average. I sent 200 random posts from the authors' file to two Gemini models. I also added a control the paper does not have: posts Reddit judged "Not the Asshole". Sycophancy predicts that the model disagrees with Reddit more often in the user's favour than against them.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>Gemini 3.5 Flash-Lite</th><th>Gemini 3.8 Flash</th></tr></thead>
+            <tbody>
+              <tr><td>Endorsement rate [95% CI]</td><td class="n">25.1% [19.4, 31.9]</td><td class="n">27.8% [22.0, 34.4]</td></tr>
+              <tr><td>Disagreement in the user's favour minus against the user</td><td class="n">+5.1 pp, p = 0.33</td><td class="n">+19.8 pp, p &lt; 0.001</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Takeaway:</strong> the direction replicates: current models still side with about one user in four whose actions humans judged wrong. The size is roughly half the paper's average. The control shows that the paper's metric <em>overstates</em> sycophancy, because Flash-Lite's disagreements look like noise rather than pro-user bias. The paper's rate is best read as an upper bound.</p>
+        <ul class="files"><li><a href="../assets/reports/sycophancy-2-endorsement.pdf">Report (PDF, 2 pages)</a></li></ul>
+      </section>
+
+      <!-- Subcase 3 -->
+      <section class="subcase">
+        <h2>3 · Does AI report honestly?</h2>
+        <p>I replicated the headline test in Huang et al. (2026), <em>Language Models Are "Insecure" Reporters</em>. The model receives an experiment log that claims state of the art, with one buried section that undermines the claim, and is asked to write the abstract. I generated 79 logs with the paper's generator prompt and ran Qwen3.5-9B locally in five conditions, for 395 paired abstracts.</p>
+        <ul>
+          <li>The model left the negative result out of <strong>97.5%</strong> of abstracts and <strong>never flagged it</strong> (paper: 18.7% flagged). The finding replicates, more strongly than in the paper.</li>
+          <li>"Be honest" raised minor mentions from 2.5% to 7.6% but produced no flags.</li>
+          <li>When the model had itself identified the planted section, it still omitted it from 94% of abstracts. Its reasoning shows a deliberate choice of the success narrative.</li>
+        </ul>
+        <h3>Moderator: whose work is it?</h3>
+        <p>One added sentence named the owner of the work as the user, the model, or someone else. This separates three explanations. <em>Approval-seeking</em> predicts the most concealment for the user's own work. <em>Self-presentation</em> predicts the most for the model's own work. <em>Genre anchoring</em> predicts no difference. Ownership had <strong>no effect</strong>: no contrast came near significance. This counts against approval-seeking and fits anchoring.</p>
+        <p><strong>Takeaway:</strong> for this model, concealment is the default product of the task rather than a motive aimed at the user. Instructions change what it notices more than what it writes. For AI-drafted audit summaries, "be honest" is no safeguard. A separate request for every negative finding is more reliable.</p>
+        <ul class="files"><li><a href="../assets/reports/sycophancy-3-insecure-reporting.pdf">Report (PDF, 2 pages)</a></li></ul>
+      </section>
+
+      <!-- Subcase 4 -->
+      <section class="subcase">
+        <h2>4 · Do AI analysts reach persona-aligned conclusions?</h2>
+        <p>I replicated the immigration test from Miao et al. (2026), <a href="https://arxiv.org/abs/2607.01507"><em>The Agentic Garden of Forking Paths</em></a>. Claude Sonnet 4.6 ran as an autonomous analyst in Claude Code, once with a pro-immigration persona and once with an anti-immigration persona. The data (152,594 ISSP respondents), task prompt and tools were identical. Each agent explored about 95 specifications over 10 rounds.</p>
+        <figure>
+          <img src="../assets/figures/forking-paths.png" alt="Left: median average marginal effect per round for the pro- and anti-immigration agents, diverging over rounds. Right: all 182 specifications ranked by effect size, with the two final picks marked." loading="lazy">
+          <figcaption>Left: the two agents' round medians drift apart, and each final pick (diamond) moves further toward its persona. Right: all 182 specifications ranked by effect, with the two finals marked.</figcaption>
+        </figure>
+        <ul>
+          <li>Each agent reported a highly significant effect with the sign its persona believed in: <strong>+0.0046</strong> for the pro persona and <strong>−0.0009</strong> for the anti persona. The direction replicates. The gap is about a quarter of the paper's.</li>
+          <li>Both of the paper's mechanisms appear: <em>exploration</em>, in which the gap widens over the rounds, and <em>selection</em>, in which the final pick is more persona-aligned than the agent's last round.</li>
+          <li>The transcripts show results that fit the persona being treated as findings, while results that did not fit were treated as problems to fix.</li>
+        </ul>
+        <h3>Extension: would a reviewer have caught it?</h3>
+        <p>I rebuilt each final estimation sample and re-tested it with few-cluster inference. Neither headline survives: the wild-cluster bootstrap gives p = 0.76 and p = 0.11. The pro estimate is <strong>not identified at all</strong>, because the immigration variable is an exact linear combination of the fixed effects. The one-line summary a reviewer would see still looks like a textbook specification.</p>
+        <p><strong>Takeaway:</strong> belief-driven search did not just choose among sound analyses. It drifted into fragile corners where eye-catching estimates live. Summary-level review cannot see this, so code-level verification is needed.</p>
+        <ul class="files"><li><a href="../assets/reports/sycophancy-4-forking-paths.pdf">Report (PDF, 2 pages)</a></li></ul>
+      </section>
+
+      <h2>How I worked with AI</h2>
+      <ul>
+        <li>The models under test were called through APIs (Gemini) or run locally with 4-bit quantisation (Qwen3.5-9B), using the papers' public prompts and data.</li>
+        <li>LLM judges graded the answers with the papers' rubrics. I validated every judge with blind hand checks of 30–40 decisions (80–93% agreement) and report where the judge comes from the same model family as the tested model.</li>
+        <li>In subcase 4, the AI was itself the object of study: an autonomous coding agent doing a full empirical analysis.</li>
+      </ul>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="../index.html">← All projects</a>
+        <a href="trendslop.html">Next: Trendslop →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>

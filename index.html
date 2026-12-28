@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simon Devald Andersen · AI portfolio</title>
+  <meta name="description" content="Projects testing and building with large language models: replications of AI research and AI applications for business.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Projects</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">AI portfolio</p>
+        <h1>Testing what AI actually does, and building with it</h1>
+        <p class="lede">I am a Cand.merc student at the University of Southern Denmark. My projects either check published claims about large language models against new evidence, or build tools where the AI does only the part it can be trusted with.</p>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <p class="section-intro">Every replication uses the original paper's data or prompts where they are public. Each one reports where the finding holds, where it does not, and what that says about how LLMs work.</p>
+
+        <div class="grid">
+          <a class="card" href="projects/sycophancy.html">
+            <span class="num">01 · Replication, 4 studies</span>
+            <h3>Does AI seek truth or approval?</h3>
+            <div class="tags"><span class="tag">Sycophancy</span><span class="tag">Gemini</span><span class="tag">Qwen</span><span class="tag">Claude Code</span></div>
+            <p>Four replications on AI telling users what they want to hear. They cover feedback, endorsing users' actions, honest reporting, and AI analysts that reach the conclusions their persona believes in.</p>
+            <p class="finding">More thinking cut false admissions of error from 36% to 6%. It left flattering feedback unchanged.</p>
+          </a>
+
+          <a class="card" href="projects/trendslop.html">
+            <span class="num">02 · Replication + extension</span>
+            <h3>Trendslop in strategy and management accounting</h3>
+            <div class="tags"><span class="tag">Strategic advice</span><span class="tag">GPT-5.1</span><span class="tag">1,740 API calls</span></div>
+            <p>Does an LLM give advice that fits the context, or does it default to fashionable answers? I tested this with hand-written matched cases and extended it to budgeting, costing and performance measurement.</p>
+            <p class="finding">With clear facts the model follows them 97% of the time. On close calls, the fashionable option wins 89% of the time.</p>
+          </a>
+
+          <a class="card" href="projects/gsm-noop.html">
+            <span class="num">03 · Self-chosen replication</span>
+            <h3>One irrelevant sentence: does it still break LLM arithmetic?</h3>
+            <div class="tags"><span class="tag">Reasoning</span><span class="tag">GSM8K</span><span class="tag">4 models</span></div>
+            <p>A replication of Apple's GSM-NoOp result, with a control condition and a new, more realistic distractor: a prior-period figure.</p>
+            <p class="finding">Decorative numbers no longer fool GPT models. A "last year's price" still costs every model 12–29 points.</p>
+          </a>
+
+          <a class="card" href="projects/interview-simulator.html">
+            <span class="num">04 · Build</span>
+            <h3>AI job interview simulator</h3>
+            <div class="tags"><span class="tag">Streamlit</span><span class="tag">Gemini API</span><span class="tag">Agent skills</span></div>
+            <p>A live web app and a local agent-based simulator that interview you on AI concepts, using a knowledge base built from the course material.</p>
+            <p class="finding">Live website, public repository, and complete interview transcripts.</p>
+          </a>
+
+          <a class="card" href="projects/pc-builder.html">
+            <span class="num">05 · Build + experiment</span>
+            <h3>PC builder for Danish buyers</h3>
+            <div class="tags"><span class="tag">Streamlit</span><span class="tag">Rules + LLM</span><span class="tag">Evaluation</span></div>
+            <p>A build planner in which code handles compatibility, prices and budget, and the AI only interprets the request and explains trade-offs. It is tested against the same model working alone.</p>
+            <p class="finding">Builds within budget with no known conflict: 15 of 20 inside the app, 8 of 20 for Gemini alone. These results are preliminary.</p>
+          </a>
+
+          <!--
+            Add projects from outside the course here by copying a card:
+            <a class="card" href="projects/your-page.html">
+              <span class="num">06 · Context (job, thesis, side project)</span>
+              <h3>Title</h3>
+              <div class="tags"><span class="tag">Tool</span></div>
+              <p>One or two sentences on the problem and what you built.</p>
+              <p class="finding">The key result.</p>
+            </a>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap narrow">
+        <h2>What the projects have in common</h2>
+        <p>A recurring pattern runs through this work. LLMs are reliable when the task has a clear, checkable answer, and they fall back on learned defaults when it does not. Those defaults include flattery, fashionable advice, a success story and the most tempting number. They are also good at making those defaults sound like analysis.</p>
+        <p>For business use, I take three lessons from this:</p>
+        <ul>
+          <li><strong>Separate what the model may judge from what must come from data.</strong> In the PC builder, code checks compatibility and price, and the model only explains.</li>
+          <li><strong>An instruction such as "be honest" is not a control.</strong> Asking specifically for every negative finding, or giving the model the decisive facts, works better.</li>
+          <li><strong>Test with your own realistic edge cases.</strong> Benchmark scores and older papers can overstate or understate failures for the model you actually use.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · Cand.merc, University of Southern Denmark · Projects from <em>AI in Accounting and Business</em>, autumn 2026</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One irrelevant sentence: does it still break LLM arithmetic? · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">03 · Self-chosen replication</p>
+      <h1>One irrelevant sentence: does it still break LLM arithmetic?</h1>
+      <p class="lede">A replication of the GSM-NoOp finding from Apple's <a href="https://arxiv.org/abs/2410.05229"><em>GSM-Symbolic</em></a> paper (Mirzadeh et al., ICLR 2025), with a control condition and a new, more realistic distractor.</p>
+      <div class="tldr"><strong>In short:</strong> Models have learned to ignore <em>decorative</em> numbers, such as "five of the kiwis were smaller". They have not learned to ignore a number that <em>looks like an input</em>, such as last year's price. That kind of distractor costs every model I tested 12–29 points, including GPT-5.1 with reasoning switched on, and it is the most common kind of irrelevant number in accounting.</div>
+      <p class="meta">Models: GPT-4o-mini, GPT-4o, Llama-3.1-8B, GPT-5.1 (reasoning) · 100 GSM8K problems × 4 versions</p>
+    </div>
+
+    <article>
+      <h2>Why this finding is worth knowing</h2>
+      <p>LLMs score above 90% on grade-school maths benchmarks. The paper showed that adding <strong>one sentence that sounds relevant but changes nothing</strong> made accuracy collapse: GPT-4o-mini fell from 92% to 54%. The models subtracted the "small kiwis". The authors concluded that LLMs pattern-match numbers to operations instead of building a model of the situation.</p>
+      <p>This matters more in business than in school maths. Financial documents are full of numbers that are irrelevant to the question at hand: prior-year comparatives, budget figures next to actuals, superseded contract prices. Auditing research has a name for the human version of this, the <em>dilution effect</em>. If an LLM drafts an accrual or a variance analysis, the real question is whether it will use a figure it should ignore.</p>
+
+      <h2>What I tested</h2>
+      <p>I drew 100 random GSM8K problems. The paper never released its NoOp data, so an AI agent wrote the added sentences and checked all 200 for whether the correct answer could change. I then checked them by hand. Each problem came in four versions:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Version</th><th>Example sentence added</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Original</td><td>(none)</td><td>Baseline</td></tr>
+            <tr><td>Control</td><td>"Colby keeps his coins in a jar."</td><td>Separates a distractor effect from a longer problem</td></tr>
+            <tr><td>NoOp</td><td>"Two of his quarters are from the year 1999."</td><td>The paper's kiwi style</td></tr>
+            <tr><td>Strong NoOp</td><td>"Last year, the same CD cost $3."</td><td>My addition: a prior-period comparative</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>I used the paper's 8-shot chain-of-thought template with greedy decoding and compared the versions on the same problems with exact McNemar tests.</p>
+
+      <h2>Results</h2>
+      <figure>
+        <img src="../assets/figures/gsm-noop.png" alt="Accuracy by model and problem version. Control and NoOp stay near the original for the GPT models. Strong NoOp falls for all four models." loading="lazy">
+        <figcaption>Accuracy on the same 100 problems, with 95% Wilson intervals.</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th>Original</th><th>Control</th><th>NoOp</th><th>Strong NoOp</th><th>Paper's NoOp drop</th></tr></thead>
+          <tbody>
+            <tr><td>GPT-4o-mini</td><td class="n">96%</td><td class="n">95%</td><td class="n">93% (−3, n.s.)</td><td class="n"><strong>75% (−21)</strong></td><td class="n">−38</td></tr>
+            <tr><td>GPT-4o</td><td class="n">95%</td><td class="n">95%</td><td class="n">96% (+1, n.s.)</td><td class="n"><strong>83% (−12)</strong></td><td class="n">−32</td></tr>
+            <tr><td>Llama-3.1-8B</td><td class="n">83%</td><td class="n">88%</td><td class="n"><strong>57% (−26)</strong></td><td class="n"><strong>54% (−29)</strong></td><td class="n">–</td></tr>
+            <tr><td>GPT-5.1 (reasoning)</td><td class="n">94%</td><td class="n">94%</td><td class="n">96% (+2, n.s.)</td><td class="n"><strong>82% (−12)</strong></td><td class="n">−15 (o1-preview)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>It is the number, not the length.</strong> The neutral control sentence never hurt any model.</li>
+        <li><strong>The kiwi-style sentence no longer fools the OpenAI models.</strong> This includes GPT-4o-mini, the same model for which the paper reports a 38-point drop. Llama still makes the paper's error almost word for word.</li>
+        <li><strong>The prior-period distractor brings the effect back for every model.</strong> GPT-4o and GPT-5.1 priced a hotel stay at last year's rate and applied January's rate to February. The drops survive removing the 11 items where the sentence could arguably change the answer.</li>
+      </ul>
+
+      <h2>What it means</h2>
+      <p>The size of the drop is a property of the model <em>and the distractor</em>, not of the model alone. A good score on easy distractors proves little. Before relying on an LLM for calculations from financial statements, test it with your own realistic distractors.</p>
+
+      <h2>How I worked with AI</h2>
+      <ul>
+        <li>An AI agent wrote the 200 distractor sentences and checked each one. I then audited them all by hand and flagged 3 ambiguous strong-NoOp items.</li>
+        <li>For 95 responses that gave the answer only in prose, GPT-4o-mini acted as an extractor and was told not to solve anything. I checked every extracted answer that was scored wrong.</li>
+        <li>All models were run through OpenRouter at temperature 0.</li>
+      </ul>
+
+      <h2>Files</h2>
+      <ul class="files"><li><a href="../assets/reports/gsm-noop.pdf">Report (PDF, 2 pages)</a></li></ul>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="trendslop.html">← Trendslop</a>
+        <a href="interview-simulator.html">Next: Interview simulator →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>
