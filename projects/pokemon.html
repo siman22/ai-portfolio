@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Should I evolve this Pokémon? · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">Assignment 1 · Pokemon case</p>
+      <h1>Should I evolve this Pokémon?</h1>
+      <p class="lede">A small decision-support website, built with AI and hosted on GitHub Pages. It answers one question for any Pokémon from generations 1–6: is evolving worth it?</p>
+      <div class="tldr"><strong>In short:</strong> The real work was turning a fuzzy question into measurable factors: change in total stats, where the biggest change lands, change of type, and whether the next form can evolve again. The recommendation comes from transparent rules, not an LLM, so every answer shows its reasoning. Built in 1 hour 10 minutes.</div>
+      <ul class="files">
+        <li><a href="https://siman22.github.io/Assignment-1-Pokemon/">Open the live website ↗</a></li>
+        <li><a href="https://github.com/siman22/Assignment-1-Pokemon">Repository ↗</a></li>
+      </ul>
+    </div>
+
+    <article>
+      <h2>What it does</h2>
+      <p>You search for a Pokémon. The site shows it with its image, finds what it evolves into from the evolution links in the data, and compares every base stat before and after, with the changes highlighted. It ends with a plain-language verdict and the reasons behind it:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Verdict</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Evolve</strong></td><td>The best available evolution raises the base stat total</td></tr>
+            <tr><td><strong>Your call</strong></td><td>The total stays the same, so it depends on whether you want the new typing or stat spread</td></tr>
+            <tr><td><strong>Reconsider</strong></td><td>The total falls</td></tr>
+            <tr><td><strong>Final form</strong></td><td>Nothing to evolve into</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>It handles the three shapes an evolution can take: <em>linear</em> (Charmander → Charmeleon), <em>branching</em> (Eevee's eight options, ranked against each other) and <em>terminal</em> (a final form). Pokémon without an image get a clean placeholder.</p>
+
+      <h2>Design choices</h2>
+      <ul>
+        <li><strong>Rules instead of an LLM.</strong> On a static GitHub Pages site there is nowhere safe to store an API key. A rule engine is also easier to audit: anyone can see why it recommended what it did. That matters for any decision-support tool where you have to justify the "why".</li>
+        <li><strong>The data made it possible.</strong> The evolution links in the dataset (<code>evolves_from_species_id</code> and <code>evolution_chain_id</code>) are what let the site answer the question at all. A build script turns the 811-row CSV into a compact JSON file that the browser loads.</li>
+        <li><strong>No backend.</strong> Everything runs in the browser, and the images load from the public PokéAPI sprite library.</li>
+      </ul>
+
+      <h2>A limitation</h2>
+      <p>For Eevee the site says "the strongest option by stat total is Vaporeon (+200)". In fact, all eight of Eevee's evolutions gain exactly +200, so this is a tie, and Vaporeon wins only because it comes first in the list. A rule engine is transparent, but it is only as good as its rules. A better version would report the tie and let the stat spread or typing decide.</p>
+
+      <h2>Time and cost</h2>
+      <ul>
+        <li><strong>Time:</strong> 1 hour 10 minutes.</li>
+        <li><strong>Cost:</strong> a Claude Pro subscription, with no per-token charge. Claude estimated that the work used roughly 150,000–250,000 tokens. Hosting on GitHub Pages is free.</li>
+      </ul>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="report-fanciness.html">← Annual report fanciness</a>
+        <a href="exam-studio.html">Next: Exam practice website →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>
