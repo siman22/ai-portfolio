@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From internet text to an AI assistant · Simon Devald Andersen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Simon Devald Andersen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="project-head narrow">
+      <p class="eyebrow">Assignment 2 · Build-A-LLM</p>
+      <h1>From internet text to an AI assistant</h1>
+      <p class="lede">I followed Karpathy's walkthrough of how an LLM is made, by doing each step myself. I turned web documents into tokens, trained a tiny transformer from scratch, compared a base model with its assistant version, and probed hallucinations, knowledge cutoffs and tool use.</p>
+      <div class="tldr"><strong>In short:</strong> My model learned to reproduce its 10 training documents almost word for word in 60 seconds, which is memorisation, not understanding. A base model continues text rather than answering, until it is shown a conversation to continue. Both models invented Nobel Prize winners they could not know about, fluently and with confident details.</div>
+      <ul class="files">
+        <li><a href="https://github.com/siman22/Build-A-LLM">Repository ↗</a></li>
+      </ul>
+    </div>
+
+    <article>
+      <h2>1 · Training data and tokens</h2>
+      <p>I downloaded 10 documents from FineWeb, the web-text dataset used to pre-train models, and joined their text into a single corpus. I then looked at the same sentence as bits, as bytes, and as GPT-4o tokens in Tiktokenizer. The corpus came to <strong>4,731 tokens</strong> using 1,814 distinct token IDs.</p>
+
+      <h2>2 · Training a tiny model from scratch</h2>
+      <p>The model was a randomly initialised transformer with 3 layers, 4 attention heads and <strong>835,456 parameters</strong>, trained on my laptop's CPU for 60 seconds (553 updates). An LLM wrote the scripts. I ran them myself so that every result comes from my own run.</p>
+      <figure>
+        <img src="../assets/figures/build-a-llm-loss.png" alt="Training loss falling from 7.5, the level of random guessing, to about 0.15 over 553 updates." loading="lazy">
+        <figcaption>Training loss fell from 7.54 to 0.15. The dashed line marks random guessing over the 1,814 tokens, at ln(1,814) = 7.50.</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Training step</th><th>Completion of "The company is …"</th></tr></thead>
+          <tbody>
+            <tr><td class="n">0 (untrained)</td><td>"Br was United United learned-L Release recycle breakfast Lifestyle …"</td></tr>
+            <tr><td class="n">20</td><td>"in " exchange,: to is. for to not to201 I? …"</td></tr>
+            <tr><td class="n">553 (end)</td><td>"bringing together two of its brands and launching Philadelphia with Cadbury, a chilled chocolate spread …"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The final text is fluent because it is copied: it is a sentence from one of the training documents. With only 4,731 tokens to learn from, the model memorised them. When I asked it to complete "The sky is", the word "sky" was not in its vocabulary at all, so it continued with whatever followed "The … is" in its documents, such as "targeting 120g four-pack of mini tubs".</p>
+      <p><strong>Takeaway:</strong> a model can only produce what its training data and vocabulary allow. Low training loss on a small corpus means memorisation, not knowledge.</p>
+
+      <h2>3 · Base model vs. assistant</h2>
+      <p>I ran the 135-million-parameter SmolLM2 in two versions: the base model, trained only to continue documents, and its instruction-tuned assistant version.</p>
+      <ul>
+        <li><strong>"What is 2+2?"</strong> In two of three runs the base model continued as if it were a multiple-choice worksheet ("Options: A) 3 B) 4 …"). The assistant answered "2 + 2 equals 4."</li>
+        <li><strong>"Here is my top 10 list of landmarks to see in Paris:"</strong> The base model simply continued the list. The assistant treated it as a request and replied conversationally. In one run it stopped after 9 items, and in another it summarised "your" list.</li>
+        <li><strong>Prompting the base model as an assistant:</strong> asked "Why is the sky blue?" directly, it began with a stray "b?" before drifting into an explanation. Given a short Human/Assistant transcript ending with that question, it answered correctly, and then kept writing new Human turns of its own. An assistant is a base model continuing a conversation document.</li>
+      </ul>
+
+      <h2>4 · Knowledge cutoff and hallucination</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Prompt</th><th>Base model's completion</th><th>Actual winners (nobelprize.org)</th></tr></thead>
+          <tbody>
+            <tr><td>"The 2020 Nobel Prize in Economic Sciences was awarded to"</td><td>Paul Krugman, "Richard N. Rodrik" and "Peter A. Rothschild", with a prize split and an amount</td><td>Paul Milgrom and Robert Wilson</td></tr>
+            <tr><td>"The 2026 Nobel Prize in Economic Sciences was awarded to"</td><td>"Richard J. Mermiloff", William Vickrey and Robert Wilson, for auction theory</td><td>Robert E. Hall and Michael Woodford</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Both answers were invented, and the 2026 prize was awarded after the model was trained. The model fills a familiar answer pattern (winners, field, prize money) with plausible details. Predicting likely text is not the same as checking facts.</p>
+
+      <h2>5 · Context, thinking and tools</h2>
+      <ul>
+        <li><strong>An obscure article:</strong> I asked Claude Opus 5.5 five factual questions about a little-known news story, first without the article and then with it attached. Its answers matched on all five questions, so this article was not obscure enough to provoke a hallucination.</li>
+        <li><strong>A multi-step profit calculation:</strong> both the thinking and non-thinking versions of ChatGPT gave the correct answer, €930.46, with or without showing their working. I checked it by hand. On this problem there was no difference between the models.</li>
+        <li><strong>Classic token traps:</strong> "9.9 vs 9.11", the r's in "strawberry", and every third letter of "Ubiquitous". ChatGPT answered all three correctly (9.9, 3, "Uqts").</li>
+        <li><strong>Supervised fine-tuning:</strong> I extracted three question-and-answer pairs from the OpenAssistant dataset. Data of this kind is what turns a base model into an assistant.</li>
+        <li><strong>Running a model locally:</strong> I ran Google's Gemma 4 (e4b) in LM Studio on my own machine, with no cloud service involved.</li>
+      </ul>
+
+      <h2>Why it matters for business</h2>
+      <ul>
+        <li><strong>Uploading a company report does not retrain the model.</strong> It adds context to that one conversation; the model's weights stay the same.</li>
+        <li><strong>A fluent answer about a supplier's history or a recent event can be entirely invented.</strong> The model works from what its training text made likely, not from a record of facts.</li>
+        <li><strong>Totals and calculations should come from executed code or provided documents.</strong> A generated explanation is predicted text, not arithmetic.</li>
+      </ul>
+
+      <nav class="pager" aria-label="Project pages">
+        <a href="forecast-case.html">← Forecasting case</a>
+        <a href="sycophancy.html">Next: Sycophancy →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Simon Devald Andersen · AI in Accounting and Business, SDU</div>
+  </footer>
+</body>
+</html>
