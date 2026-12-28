@@ -51,6 +51,11 @@
         </table>
       </div>
 
+      <figure>
+        <img src="../assets/figures/policy-slack-bot.jpg" alt="Slack thread where the Policy Bot answers whether an employee can work from home on Fridays and cites the Remote Work Policy." loading="lazy">
+        <figcaption>The assistant in Slack: it answers, quotes the policy it used, and shows the method, response time and tokens.</figcaption>
+      </figure>
+
       <h2>Why I chose vector search</h2>
       <p>It understands everyday phrasing as well as the full-context LLM does. Its cost does not grow with the size of the database, because the index is built once and each question sends only the three closest policies. Showing the model a few related policies, with an instruction to say when a detail is not specified, also keeps answers tied to the source. It was slower in this test because of the extra embedding call and variable free-tier response times.</p>
       <p>Keyword search is still useful as a free, instant fallback for looking up exact titles. However, it returns a confident but wrong policy when people use different words. The main remaining risk of vector search is a retrieval miss. That could be reduced by retrieving more policies, adding a similarity threshold, or combining it with keyword search.</p>

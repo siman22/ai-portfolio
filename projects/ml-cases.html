@@ -71,12 +71,21 @@
           <li><strong>Model choice:</strong> the random forest won on every measure, with AUC 0.890 against 0.811 for logistic regression and 0.777 for a tree. Calibration mattered more than ranking here, because the dashboard adds up probabilities to estimate room use. The random forest was the best calibrated of the three.</li>
           <li><strong>Decision:</strong> on the busiest night, 38 bookings compete for 37 rooms, but only about 17 rooms are expected to be used, and about 21 on a busy (90th percentile) night. The hotel can safely overbook. It should still overbook gradually, because the model extrapolates to longer lead times and assumes that guests cancel independently.</li>
         </ul>
+        <figure class="compact">
+          <img src="../assets/figures/hotel-calibration.jpg" alt="Calibration plot in Orange comparing a tree, a random forest and logistic regression." loading="lazy">
+          <figcaption>Calibration in Orange. The random forest (orange) stays closest to the diagonal, so its probabilities can be added up.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/figures/hotel-dashboard.jpg" alt="Dashboard with nightly bookings, expected rooms used and the hotel's capacity of 37 rooms." loading="lazy">
+          <figcaption>The overbooking dashboard: bookings per night (bars), expected rooms used (blue) and a busy-night estimate (orange) against capacity.</figcaption>
+        </figure>
       </section>
 
       <h2>Files</h2>
       <ul class="files">
         <li><a href="../assets/reports/ml-sheep.pdf">Sheep case (PDF)</a></li>
         <li><a href="../assets/reports/ml-hotel-prediction.pdf">Hotel prediction case (PDF)</a></li>
+        <li><a href="../assets/code/ml.zip">Scripts and counts for all three cases (ZIP)</a></li>
       </ul>
 
       <nav class="pager" aria-label="Project pages">
